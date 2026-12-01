@@ -270,4 +270,74 @@ class RemoteReleaseDataTest extends HealthTestCase
         $this->assertNull($source->getCycles('MySQL'));
         $this->assertCount(1, $this->requests);
     }
+
+    public function testNothingIsOlderThanNothing(): void
+    {
+        $this->assertNull($this->createSource([])->getOldestDataTimestamp());
+    }
+
+    public function testFreshlyFetchedDataIsAsOldAsNow(): void
+    {
+        $body = json_encode(['packages' => ['a/one' => [['version' => '1.0.0']]]]);
+        $source = $this->createSource([new Response(200, [], $body)]);
+
+        $source->getStableVersions('a/one');
+
+        $this->assertEqualsWithDelta(time(), $source->getOldestDataTimestamp(), 5);
+    }
+
+    public function testCachedDataKeepsTheTimeItWasFetchedAndTheOldestWins(): void
+    {
+        $cache = new Psr16Cache(new ArrayAdapter());
+        $cache->set('packagist_' . sha1('a/one'), ['data' => ['1.0.0'], 'at' => 1000000], 3600);
+        $cache->set('packagist_' . sha1('b/two'), ['data' => ['2.0.0'], 'at' => 500000], 3600);
+        $cache->set('packagist_' . sha1('c/three'), ['data' => ['3.0.0'], 'at' => 2000000], 3600);
+        $source = $this->createSource([], $cache);
+
+        $source->getStableVersionsFor(['a/one', 'b/two', 'c/three']);
+
+        $this->assertSame(500000, $source->getOldestDataTimestamp());
+        $this->assertCount(0, $this->requests, 'all of it came from the cache');
+    }
+
+    public function testRememberedFailuresDoNotCountAsData(): void
+    {
+        $cache = new Psr16Cache(new ArrayAdapter());
+        $cache->set('packagist_' . sha1('a/one'), ['data' => null, 'at' => 100], 300);
+        $cache->set('packagist_' . sha1('b/two'), ['data' => ['2.0.0'], 'at' => 700000], 3600);
+        $source = $this->createSource([], $cache);
+
+        $source->getStableVersionsFor(['a/one', 'b/two']);
+
+        $this->assertSame(700000, $source->getOldestDataTimestamp());
+    }
+
+    public function testDataCachedBeforeTheTimeWasRecordedMakesTheAgeUnknown(): void
+    {
+        $cache = new Psr16Cache(new ArrayAdapter());
+        $cache->set('packagist_' . sha1('a/one'), ['data' => ['1.0.0']], 3600);
+        $cache->set('packagist_' . sha1('b/two'), ['data' => ['2.0.0'], 'at' => 700000], 3600);
+        $source = $this->createSource([], $cache);
+
+        $source->getStableVersionsFor(['a/one', 'b/two']);
+
+        $this->assertNull($source->getOldestDataTimestamp(), 'better no age than a wrong one');
+    }
+
+    public function testTheAgeOfAdvisoriesAndCyclesCountsToo(): void
+    {
+        $cache = new Psr16Cache(new ArrayAdapter());
+        $cache->set('advisories_' . sha1('a/one'), ['data' => [], 'at' => 300000], 3600);
+        $cache->set(
+            'cycles_php',
+            ['data' => [['cycle' => '8.3', 'eol' => '2027-12-31', 'support' => '2025-12-31']], 'at' => 200000],
+            3600
+        );
+        $source = $this->createSource([], $cache);
+
+        $source->getSecurityAdvisories(['a/one']);
+        $source->getCycles('php');
+
+        $this->assertSame(200000, $source->getOldestDataTimestamp());
+    }
 }

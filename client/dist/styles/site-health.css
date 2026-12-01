@@ -13,6 +13,8 @@
   --site-health-border: rgba(128, 128, 128, 0.3);
   --site-health-track: rgba(128, 128, 128, 0.18);
   --site-health-surface: #fff;
+  --site-health-accent: #17324d;
+  --site-health-hover: #e6ecf2;
 }
 
 /* One white card around everything */
@@ -55,6 +57,7 @@
 .site-health__title {
   margin: 0;
   font-size: 1.6rem;
+  font-weight: 700;
   line-height: 1.25;
 }
 
@@ -73,6 +76,28 @@
   opacity: 0.75;
 }
 
+/* The button that clears the cached release data, how old that data is, and the message after a refresh */
+.site-health__refresh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.site-health__refresh-form {
+  margin: 0;
+}
+
+.site-health__data-age {
+  font-size: 0.85rem;
+}
+
+.site-health__refresh-message {
+  color: var(--site-health-accent);
+  font-weight: 600;
+}
+
 .site-health__cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
@@ -82,8 +107,18 @@
 .site-health__card {
   padding: 1rem;
   border: 1px solid var(--site-health-border);
+  border-top-width: 4px;
   border-radius: 0.75rem;
 }
+
+/*
+ * A light tint of the status and a bar on top in its bright colour. The value on a tint keeps the dark text colour of
+ * its status (at least 4.7:1).
+ */
+.site-health__card--neutral { border-top-color: var(--site-health-accent); background: #eef2f6; }
+.site-health__card--good { border-top-color: var(--site-health-good); background: #e9f8f2; }
+.site-health__card--recommended { border-top-color: var(--site-health-recommended); background: #fff3e0; }
+.site-health__card--critical { border-top-color: var(--site-health-critical); background: #fdebee; }
 
 .site-health__card-title {
   font-size: 0.9rem;
@@ -185,6 +220,16 @@
 .site-health__group--recommended .site-health__group-title { color: var(--site-health-recommended-text); }
 .site-health__group--good .site-health__group-title { color: var(--site-health-good-text); }
 
+/* The count is filled with the colour of its group title, white on top (at least 5:1) */
+.site-health__group-title .site-health__count {
+  border-color: transparent;
+  color: #fff;
+}
+
+.site-health__group--critical .site-health__count { background: var(--site-health-critical-text); }
+.site-health__group--recommended .site-health__count { background: var(--site-health-recommended-text); }
+.site-health__group--good .site-health__count { background: var(--site-health-good-text); }
+
 .site-health__result {
   margin: 0.75rem 0 0;
   padding: 0.75rem 1rem;
@@ -211,6 +256,18 @@
   font-weight: 400;
 }
 
+/*
+ * One colour per category. Red, orange and green are left out on purpose: they mean the status. Every pair has a
+ * contrast of at least 6.5:1. A category from another module keeps the grey of the plain badge.
+ */
+.site-health__badge--security { background: #ede7f6; color: #4527a0; }
+.site-health__badge--cms { background: #e1effe; color: #0b4f8a; }
+.site-health__badge--server { background: #e6ecf2; color: #2f4156; }
+.site-health__badge--database { background: #dcf2f2; color: #0b5c61; }
+.site-health__badge--email { background: #fbe6f1; color: #8a1c5a; }
+.site-health__badge--files { background: #efe4dc; color: #6b4226; }
+.site-health__badge--performance { background: #e8eaf9; color: #2f3a8f; }
+
 .site-health__description {
   margin: 0;
 }
@@ -225,3 +282,198 @@
   margin: 0.5rem 0 0;
   padding-left: 1.25rem;
 }
+
+/* Tabs */
+.site-health__tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 1.25rem;
+  border-bottom: 1px solid var(--site-health-border);
+}
+
+.site-health__tab {
+  margin-bottom: -1px;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem 0.4rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* The CMS underlines every link on hover and focus, which is more specific than the rule above */
+/* The colour needs the extra class: the CMS colours every link in a widget (.ui-widget a), which beats a single one */
+.site-health__tabs .site-health__tab,
+.site-health__tabs .site-health__tab:hover,
+.site-health__tabs .site-health__tab:focus,
+.site-health__tabs .site-health__tab:active {
+  color: var(--site-health-accent);
+}
+
+.site-health__tab:hover,
+.site-health__tab:focus,
+.site-health__tab:active {
+  text-decoration: none;
+}
+
+.site-health__tab:hover {
+  background: var(--site-health-hover);
+}
+
+.site-health__tab--active {
+  border-color: var(--site-health-border);
+  border-bottom-color: var(--site-health-surface);
+  background: var(--site-health-surface);
+  /* A bar on top marks the current tab without changing its height */
+  box-shadow: inset 0 3px 0 var(--site-health-accent);
+}
+
+/* Info tab */
+.site-health__intro {
+  margin: 0.5rem 0;
+}
+
+.site-health__export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.site-health__copied {
+  color: var(--site-health-good-text);
+  font-weight: 600;
+}
+
+.site-health__export-text {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+/* Compares the clock of the server with the one of the browser (see client/dist/js/site-health.js) */
+.site-health__clock {
+  display: block;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--site-health-border);
+  border-left-width: 4px;
+  border-radius: 4px;
+}
+
+.site-health__clock[data-state="ok"] { border-left-color: var(--site-health-good); }
+.site-health__clock[data-state="attention"] { border-left-color: var(--site-health-recommended); }
+
+.site-health__clock p {
+  margin: 0.25rem 0 0;
+}
+
+.site-health__clock .site-health__clock-title {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+.site-health__clock[data-state="attention"] .site-health__clock-message {
+  color: var(--site-health-recommended-text);
+  font-weight: 600;
+}
+
+.site-health__clock .site-health__clock-browser,
+.site-health__clock .site-health__clock-hint {
+  font-size: 0.85rem;
+}
+
+.site-health__info-section {
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--site-health-border);
+  border-radius: 4px;
+}
+
+.site-health__info-title {
+  cursor: pointer;
+  padding: 0.7rem 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.site-health__info-title:hover {
+  background: var(--site-health-hover);
+}
+
+/* The section that is open stands out: filled with the accent colour (more specific than :hover, so it stays) */
+.site-health__info-section[open] > .site-health__info-title {
+  background: var(--site-health-accent);
+  color: #fff;
+}
+
+.site-health__info-section > .site-health__description {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--site-health-border);
+}
+
+/* The count in a section title is a filled badge here; in the Status tab it keeps the colour of its status */
+.site-health__info-title .site-health__count {
+  border-color: transparent;
+  background: var(--site-health-accent);
+  color: #fff;
+}
+
+/* On the filled title the badge is turned around, otherwise it would disappear into the background */
+.site-health__info-section[open] > .site-health__info-title .site-health__count {
+  background: #fff;
+  color: var(--site-health-accent);
+}
+
+.site-health__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.site-health__table th,
+.site-health__table td {
+  padding: 0.4rem 0.6rem;
+  border-top: 1px solid var(--site-health-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.site-health__table tr:first-child th,
+.site-health__table tr:first-child td {
+  border-top: 0;
+}
+
+.site-health__table th {
+  width: 35%;
+  font-weight: 600;
+  /* Many labels are names where case matters (silverstripe/framework, memory_limit), the CMS would capitalise them */
+  text-transform: none;
+}
+
+.site-health__table tr:nth-child(even) {
+  background: var(--site-health-hover);
+}
+
+.site-health__private {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.15);
+  font-size: 0.7rem;
+  font-weight: 400;
+  cursor: help;
+}
+
+.site-health__values {
+  margin: 0;
+  padding-left: 1rem;
+  list-style: disc;
+}
+

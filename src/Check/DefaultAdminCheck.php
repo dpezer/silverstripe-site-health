@@ -28,15 +28,12 @@ class DefaultAdminCheck implements HealthCheck
 
     public function run(): CheckResult
     {
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
-
         if (!$this->hasDefaultAdmin()) {
             return new CheckResult(
                 check: $this->getID(),
                 status: Status::Good,
                 label: _t(self::class . '.LABEL_NONE', self::class . '.LABEL_NONE'),
                 description: _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION'),
-                badge: $badge,
             );
         }
 
@@ -46,7 +43,6 @@ class DefaultAdminCheck implements HealthCheck
                 status: Status::Critical,
                 label: _t(self::class . '.LABEL_LIVE', self::class . '.LABEL_LIVE'),
                 description: _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION'),
-                badge: $badge,
             );
         }
 
@@ -55,7 +51,6 @@ class DefaultAdminCheck implements HealthCheck
             status: Status::Good,
             label: _t(self::class . '.LABEL_NON_LIVE', self::class . '.LABEL_NON_LIVE'),
             description: _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION'),
-            badge: $badge,
         );
     }
 

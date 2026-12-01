@@ -36,7 +36,6 @@ class ResourcesDirectoryCheck implements HealthCheck
     {
         $configured = $this->getConfiguredDirectory();
         $public = $this->getPublicPath();
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
         $actions = [[
             'title' => _t(self::class . '.ACTION_DOCUMENTATION', self::class . '.ACTION_DOCUMENTATION'),
@@ -52,7 +51,6 @@ class ResourcesDirectoryCheck implements HealthCheck
                 status: Status::Critical,
                 label: _t(self::class . '.LABEL_MISSING', self::class . '.LABEL_MISSING', ['dir' => $configured]),
                 description: $description,
-                badge: $badge,
                 actions: $actions,
                 details: $details,
             );
@@ -86,7 +84,7 @@ class ResourcesDirectoryCheck implements HealthCheck
             $label = _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD', ['dir' => $configured]);
         }
 
-        return new CheckResult($this->getID(), $status, $label, $description, $badge, $actions, $details);
+        return new CheckResult($this->getID(), $status, $label, $description, actions: $actions, details: $details);
     }
 
     /**

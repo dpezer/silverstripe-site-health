@@ -34,7 +34,6 @@ class DevPackagesCheck implements HealthCheck
 
     public function run(): CheckResult
     {
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
         $packages = $this->getDevPackages();
 
@@ -44,7 +43,6 @@ class DevPackagesCheck implements HealthCheck
                 status: Status::Good,
                 label: _t(self::class . '.LABEL_NONE', self::class . '.LABEL_NONE'),
                 description: $description,
-                badge: $badge,
             );
         }
 
@@ -69,7 +67,6 @@ class DevPackagesCheck implements HealthCheck
                 ? _t(self::class . '.LABEL_LIVE', self::class . '.LABEL_LIVE', ['count' => count($packages)])
                 : _t(self::class . '.LABEL_NON_LIVE', self::class . '.LABEL_NON_LIVE', ['count' => count($packages)]),
             description: $description,
-            badge: $badge,
             details: $details,
         );
     }

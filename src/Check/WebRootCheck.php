@@ -29,7 +29,6 @@ class WebRootCheck implements HealthCheck
 
     public function run(): CheckResult
     {
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
 
         $documentRoot = $this->normalise($this->getDocumentRoot());
@@ -41,7 +40,6 @@ class WebRootCheck implements HealthCheck
                 status: Status::Recommended,
                 label: _t(self::class . '.LABEL_UNKNOWN', self::class . '.LABEL_UNKNOWN'),
                 description: $description,
-                badge: $badge,
             );
         }
 
@@ -51,7 +49,6 @@ class WebRootCheck implements HealthCheck
                 status: Status::Good,
                 label: _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD'),
                 description: $description,
-                badge: $badge,
             );
         }
 
@@ -65,7 +62,6 @@ class WebRootCheck implements HealthCheck
                 ? _t(self::class . '.LABEL_EXPOSES_PROJECT', self::class . '.LABEL_EXPOSES_PROJECT')
                 : _t(self::class . '.LABEL_DIFFERENT', self::class . '.LABEL_DIFFERENT'),
             description: $description,
-            badge: $badge,
             details: [
                 _t(
                     self::class . '.DETAIL_DOCUMENT_ROOT',

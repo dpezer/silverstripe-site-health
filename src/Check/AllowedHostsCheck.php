@@ -40,7 +40,6 @@ class AllowedHostsCheck implements HealthCheck
     public function run(): CheckResult
     {
         $live = $this->isLive();
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
 
         $raw = array_map('strval', $this->getAllowedHosts());
@@ -53,7 +52,6 @@ class AllowedHostsCheck implements HealthCheck
                 status: $live ? Status::Critical : Status::Recommended,
                 label: _t(self::class . '.LABEL_NOT_SET', self::class . '.LABEL_NOT_SET'),
                 description: $description,
-                badge: $badge,
                 details: [_t(self::class . '.DETAIL_NOT_SET', self::class . '.DETAIL_NOT_SET')],
             );
         }
@@ -64,7 +62,6 @@ class AllowedHostsCheck implements HealthCheck
                 status: Status::Critical,
                 label: _t(self::class . '.LABEL_NEVER_MATCH', self::class . '.LABEL_NEVER_MATCH'),
                 description: $description,
-                badge: $badge,
             );
         }
 
@@ -74,7 +71,6 @@ class AllowedHostsCheck implements HealthCheck
                 status: $live ? Status::Recommended : Status::Good,
                 label: _t(self::class . '.LABEL_WILDCARD', self::class . '.LABEL_WILDCARD'),
                 description: $description,
-                badge: $badge,
                 details: [_t(self::class . '.DETAIL_WILDCARD', self::class . '.DETAIL_WILDCARD')],
             );
         }
@@ -100,7 +96,6 @@ class AllowedHostsCheck implements HealthCheck
                 status: Status::Critical,
                 label: _t(self::class . '.LABEL_NEVER_MATCH', self::class . '.LABEL_NEVER_MATCH'),
                 description: $description,
-                badge: $badge,
                 details: $details,
             );
         }
@@ -123,7 +118,7 @@ class AllowedHostsCheck implements HealthCheck
             $label = _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD');
         }
 
-        return new CheckResult($this->getID(), $status, $label, $description, $badge, [], $details);
+        return new CheckResult($this->getID(), $status, $label, $description, details: $details);
     }
 
     /**

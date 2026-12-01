@@ -61,7 +61,6 @@ class SecurityAdvisoriesCheck implements HealthCheck
 
     public function run(): CheckResult
     {
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
 
         $ignoredPackages = (array) static::config()->get('ignored_packages');
@@ -168,7 +167,7 @@ class SecurityAdvisoriesCheck implements HealthCheck
             $label = _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD');
         }
 
-        return new CheckResult($this->getID(), $status, $label, $description, $badge, $actions, $details);
+        return new CheckResult($this->getID(), $status, $label, $description, actions: $actions, details: $details);
     }
 
     /**

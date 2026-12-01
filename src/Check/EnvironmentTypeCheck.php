@@ -38,7 +38,6 @@ class EnvironmentTypeCheck implements HealthCheck
     public function run(): CheckResult
     {
         $type = $this->getEnvironmentType();
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $params = ['type' => $type];
 
         if ($type === 'live') {
@@ -47,7 +46,6 @@ class EnvironmentTypeCheck implements HealthCheck
                 status: Status::Good,
                 label: _t(self::class . '.LABEL_LIVE', self::class . '.LABEL_LIVE'),
                 description: _t(self::class . '.DESCRIPTION_LIVE', self::class . '.DESCRIPTION_LIVE'),
-                badge: $badge,
             );
         }
 
@@ -58,8 +56,10 @@ class EnvironmentTypeCheck implements HealthCheck
             check: $this->getID(),
             status: $isCritical ? Status::Critical : Status::Recommended,
             label: _t(self::class . '.LABEL_NOT_LIVE', self::class . '.LABEL_NOT_LIVE', $params),
-            description: _t(self::class . '.DESCRIPTION_NOT_LIVE', self::class . '.DESCRIPTION_NOT_LIVE', $params),
-            badge: $badge,
+            // What dev mode does (errors on screen, open developer tools) is not what test mode does
+            description: $type === 'dev'
+                ? _t(self::class . '.DESCRIPTION_DEV', self::class . '.DESCRIPTION_DEV')
+                : _t(self::class . '.DESCRIPTION_TEST', self::class . '.DESCRIPTION_TEST'),
         );
     }
 

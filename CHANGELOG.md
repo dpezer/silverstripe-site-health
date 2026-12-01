@@ -18,10 +18,22 @@ and date.
   extensions, PHP memory limit, file uploads, database server version, email sending, email addresses, writable
   directories, free disk space, error log, HTTPS, web server document root, allowed hosts, files in the web root,
   resources folder, environment type and default admin account.
+- Server clock box on the Info tab: compares the time of the server with the clock of the browser and warns when they
+  differ by a minute or more.
+- Date and time section on the Info tab: timezone, server time, server time in UTC and the Unix timestamp.
+- **Check again** button on the Status tab that clears the cached Packagist, endoflife.date and SMTP results (POST with
+  security token, a pause of 60 seconds between two refreshes), and a line that says how old the release data is.
+- `ignore_menuitem: true` on `SiteHealthAdmin` hides the menu entry while the screen stays reachable by its address.
+- Every result has a badge with the category of its check (Security, Silverstripe & packages, Server & PHP, Database,
+  Email, Files & Storage, Performance), each in its own colour. A check can still set its own badge text.
 - `HealthCheck` interface and `CheckRegistry` so other modules can register their own checks in YAML.
 - `ReleaseData` interface, with a default implementation that asks Packagist and endoflife.date and caches the answers
   (12 hours, 5 minutes after a failure). Replaceable through Injector.
 - Scoring with the WordPress Site Health formula.
+- Info tab (`/admin/site-health/info`) with Silverstripe, server and PHP, Composer packages, database, content counts,
+  filesystem, environment, email and health result sections. The text report and a JSON download are made for
+  support: secrets are never collected and private fields stay on the screen. Other modules add sections through
+  `InfoProvider` and `InfoRegistry`.
 - Requires Silverstripe CMS 6.2 or newer and PHP 8.3 or newer. Silverstripe 6.1 is not supported because every
   release of it has known security vulnerabilities.
 

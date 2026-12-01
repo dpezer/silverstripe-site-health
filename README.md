@@ -70,6 +70,45 @@ Each result is *good*, *recommended* or *critical*. Many checks are stricter on 
 The score follows the WordPress formula: a critical issue weighs 1.5 and a recommendation counts for half a failure.
 The site is **Good** at 80 or more with no critical issue, otherwise **Needs attention**.
 
+## The Info tab
+
+Next to **Status** there is an **Info** tab with the facts about the site, grouped in sections you can open and
+close: Silverstripe, server and PHP extensions, the date and time of the server, Composer packages (grouped by direct
+requirement, Silverstripe, other and development), database, content (counts of pages, Elemental blocks, files, users,
+groups, administrators and locales), filesystem, environment variables, email and the current health results.
+
+To get help, **Copy site info to clipboard** puts a text report in your clipboard, ready to paste into an issue or an
+email, and **Download as JSON** saves the same data as a file. Both are for support and contain no secrets:
+
+- Only a fixed list of environment variables is read, never the whole environment. Passwords, usernames and tokens
+  show *set* or *not set*, and `MAILER_DSN` shows only its scheme (for example `smtps`).
+- Fields marked **private** (server paths, host names, the mail server address, the admin URL, the sender address,
+  the account PHP runs as)
+  are visible on the screen but left out of the copy and the download.
+- The content counts are read through the ORM when the tab is opened, so on a very large site that tab takes a
+  little longer than Status. Counts for modules that are not installed (Elemental, Fluent) are left out.
+
+At the top of the tab a **Server clock** box compares the time of the server with the clock of the browser you are
+looking at, which catches a server that is an hour behind or ahead. It compares the exact moment (seconds since 1970),
+so a different timezone is not a difference, and a gap of less than a minute counts as the same time because the page
+needs a moment to arrive. The comparison is made in your browser: nothing is sent anywhere and it is not part of the
+export. It needs JavaScript; without it the box stays empty.
+
+The tab needs the same `VIEW_SITE_HEALTH` permission as Status.
+
+Add your own section by implementing `Dpws\SiteHealth\Info\InfoProvider` and listing it in YAML:
+
+```yaml
+Dpws\SiteHealth\Info\InfoRegistry:
+  providers:
+    - MyVendor\MyModule\MyInfoProvider
+  disabled_providers:
+    - Dpws\SiteHealth\Info\Provider\PackagesProvider
+```
+
+Read more variables as "set or not set" with `EnvironmentProvider.presence_variables`; the same class has
+`value_variables` and `private_variables` for values that are safe to show.
+
 ## Configuration
 
 Everything is configured in YAML. Switch a check off by class name or ID:
@@ -102,6 +141,19 @@ Other options include `PublicFilesCheck` (`critical_patterns`, `recommended_patt
 `ignored_paths`, `scan_depth`), `PhpVersionCheck` (`supported_php`, `eol_warning_days`), `PhpExtensionsCheck`
 (`required_extensions`, `recommended_extensions`), `EmailTransportCheck` (`probe_timeout`, `probe_lifetime`) and
 `HealthReport` (`category_order`). Each class documents its options next to the `private static` property.
+
+### Hiding it from the CMS menu
+
+Site Health is in the menu for everyone who has the `VIEW_SITE_HEALTH` permission, and administrators always have it.
+If editors who are administrators do not need to see it, use the framework's own setting:
+
+```yaml
+Dpws\SiteHealth\Admin\SiteHealthAdmin:
+  ignore_menuitem: true
+```
+
+This only removes the menu entry. `/admin/site-health` keeps working for everyone who is allowed to view it, so a
+developer can still open it by its address. To take away access, remove the permission from the group instead.
 
 ## Writing your own check
 
@@ -173,12 +225,26 @@ SilverStripe\Core\Injector\Injector:
     class: MyVendor\MyModule\MyReleaseData   # implements Dpws\SiteHealth\Version\ReleaseData
 ```
 
+**Check again**, under the title on the Status tab, throws away that cache so the next view asks again, and the line next
+to it says how old the data on the screen is. It is a POST with the security token of your session, it needs the same
+permission as viewing the screen, and a second click within a minute is refused with a message instead of asking
+Packagist about every package again. Change the minute with:
+
+```yaml
+Dpws\SiteHealth\Version\DataRefresher:
+  cooldown: 60   # seconds, 0 switches the pause off
+```
+
 The database check reads the server version from the open connection and runs no SQL.
+
+The Info tab sends nothing anywhere. It only reads the local installation, and the content counts come from the
+ORM of your own site.
 
 ## Limitations
 
 - Checks run when the screen is opened. Cached release data can be up to 12 hours old, so a newly published
-  vulnerability appears after the cache expires and someone opens the screen. There are no notifications and no history.
+  vulnerability appears after the cache expires and someone opens the screen, or after someone clicks **Check again**.
+  There are no notifications and no history.
 - The first view after the cache expires makes a few HTTP requests (about a second on a normal connection).
 - Some checks (HTTPS, document root) are only meaningful for a web request.
 - A passing email check shows that the server accepts the connection, not that a message arrives. Send yourself one,

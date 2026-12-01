@@ -80,7 +80,6 @@ class SilverstripeVersionCheck implements HealthCheck
             status: $status,
             label: $label,
             description: _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION'),
-            badge: _t(self::class . '.BADGE', self::class . '.BADGE'),
             actions: [[
                 'title' => _t(self::class . '.ACTION_CHANGELOGS', self::class . '.ACTION_CHANGELOGS'),
                 'url' => 'https://docs.silverstripe.org/en/changelogs/',

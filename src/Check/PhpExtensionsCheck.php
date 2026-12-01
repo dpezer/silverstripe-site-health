@@ -65,7 +65,6 @@ class PhpExtensionsCheck implements HealthCheck
 
     public function run(): CheckResult
     {
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $missingRequired = $this->findMissing((array) static::config()->get('required_extensions'));
         $missingRecommended = $this->findMissing((array) static::config()->get('recommended_extensions'));
 
@@ -79,7 +78,6 @@ class PhpExtensionsCheck implements HealthCheck
                     self::class . '.DESCRIPTION_MISSING',
                     ['extensions' => implode(', ', array_merge($missingRequired, $missingRecommended))]
                 ),
-                badge: $badge,
             );
         }
 
@@ -93,7 +91,6 @@ class PhpExtensionsCheck implements HealthCheck
                     self::class . '.DESCRIPTION_MISSING',
                     ['extensions' => implode(', ', $missingRecommended)]
                 ),
-                badge: $badge,
             );
         }
 
@@ -102,7 +99,6 @@ class PhpExtensionsCheck implements HealthCheck
             status: Status::Good,
             label: _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD'),
             description: _t(self::class . '.DESCRIPTION_GOOD', self::class . '.DESCRIPTION_GOOD', ['sapi' => PHP_SAPI]),
-            badge: $badge,
         );
     }
 

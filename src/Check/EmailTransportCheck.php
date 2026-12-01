@@ -78,7 +78,6 @@ class EmailTransportCheck implements HealthCheck
     public function run(): CheckResult
     {
         $live = $this->isLive();
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
 
         try {
@@ -90,7 +89,6 @@ class EmailTransportCheck implements HealthCheck
                 status: Status::Critical,
                 label: _t(self::class . '.LABEL_INVALID', self::class . '.LABEL_INVALID'),
                 description: $description,
-                badge: $badge,
                 details: [_t(self::class . '.DETAIL_INVALID', self::class . '.DETAIL_INVALID')],
             );
         }
@@ -140,7 +138,7 @@ class EmailTransportCheck implements HealthCheck
             $label = _t(self::class . '.LABEL_DEFAULT', self::class . '.LABEL_DEFAULT');
         }
 
-        return new CheckResult($this->getID(), $status, $label, $description, $badge, [], $details);
+        return new CheckResult($this->getID(), $status, $label, $description, details: $details);
     }
 
     /**

@@ -27,6 +27,21 @@ Dpws\SiteHealth\Check\CheckRegistry:
     - Dpws\SiteHealth\Check\DefaultAdminCheck
     - Dpws\SiteHealth\Check\DevPackagesCheck
 
+Dpws\SiteHealth\Info\InfoRegistry:
+  # Sections of the Info tab, in this order. Add your own with a class that implements
+  # Dpws\SiteHealth\Info\InfoProvider, or switch one off with disabled_providers.
+  providers:
+    - Dpws\SiteHealth\Info\Provider\SilverstripeProvider
+    - Dpws\SiteHealth\Info\Provider\ServerProvider
+    - Dpws\SiteHealth\Info\Provider\TimeProvider
+    - Dpws\SiteHealth\Info\Provider\PackagesProvider
+    - Dpws\SiteHealth\Info\Provider\DatabaseProvider
+    - Dpws\SiteHealth\Info\Provider\ContentProvider
+    - Dpws\SiteHealth\Info\Provider\FilesystemProvider
+    - Dpws\SiteHealth\Info\Provider\EnvironmentProvider
+    - Dpws\SiteHealth\Info\Provider\EmailProvider
+    - Dpws\SiteHealth\Info\Provider\HealthResultsProvider
+
 SilverStripe\Core\Injector\Injector:
   # Source of "latest release" information. Swap the class for your own ReleaseData implementation
   # (e.g. a private Satis mirror) or one that never leaves the server.

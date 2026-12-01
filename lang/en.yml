@@ -6,6 +6,31 @@ en:
     GROUP_CRITICAL: 'Critical issues'
     GROUP_RECOMMENDED: 'Recommended improvements'
     GROUP_GOOD: 'Passed checks'
+    TAB_STATUS: Status
+    TAB_INFO: Info
+    NAV_LABEL: 'Site Health sections'
+    INFO_TITLE: 'Site info'
+    INFO_INTRO: 'Every detail about how this site, its server and its database are set up. For what could be improved, see the Status tab.'
+    INFO_EXPORT_INTRO: 'To share this with a developer or support, copy it to the clipboard or download it. Fields marked private are shown here but left out of the export, and secrets are never collected.'
+    COPY: 'Copy site info to clipboard'
+    COPIED: 'Copied!'
+    DOWNLOAD: 'Download as JSON'
+    PRIVATE: private
+    PRIVATE_HINT: 'Shown here, but not included in the export'
+    REFRESH_BUTTON: 'Check again'
+    REFRESH_DONE: 'The data was refreshed.'
+    REFRESH_WAIT: 'The data was refreshed a moment ago. Try again in a minute.'
+    REFRESH_INVALID: 'The request could not be verified. Reload the page and try again.'
+    DATA_AGE: 'Release and security data (Packagist, endoflife.date) was fetched {ago} ({time}).'
+    CLOCK_TITLE: 'Server clock'
+    CLOCK_IN_SYNC: 'The clock of the server is the same as the clock of this browser, within a minute.'
+    CLOCK_SERVER_BEHIND: 'The clock of the server is {amount} behind this browser.'
+    CLOCK_SERVER_AHEAD: 'The clock of the server is {amount} ahead of this browser.'
+    CLOCK_HINT: 'The exact moment is compared, so a different timezone does not count as a difference. Check the time synchronisation of the server (NTP) and the date.timezone setting of PHP.'
+    CLOCK_BROWSER: 'Time in this browser: {time} ({timezone})'
+    VALUE_YES: Yes
+    VALUE_NO: No
+    VALUE_EMPTY: empty
     STATUS_GOOD: Good
     STATUS_ATTENTION: 'Needs attention'
     LAST_CHECKED: 'Last checked:'
@@ -15,6 +40,113 @@ en:
     CARD_CRITICAL: 'Critical issues'
     CATEGORIES: Categories
     ISSUES: Issues
+  Dpws\SiteHealth\Info\InfoCollector:
+    STATUS: Status
+    FAILED: 'could not be read'
+  Dpws\SiteHealth\Info\Provider\SilverstripeProvider:
+    SECTION_SILVERSTRIPE: Silverstripe
+    FIELD_FRAMEWORK_VERSION: 'Framework version'
+    FIELD_CMS_VERSION: 'CMS version'
+    FIELD_ADMIN_VERSION: 'Admin version'
+    FIELD_ENVIRONMENT_TYPE: 'Environment type'
+    FIELD_HTTPS: 'Is the site served over HTTPS?'
+    FIELD_LOCALE: Locale
+    FIELD_THEMES: 'Themes in use'
+    FIELD_RESOURCES_DIR: 'Resources folder'
+    FIELD_ADMIN_URL: 'Admin URL'
+    NOT_INSTALLED: 'not installed'
+    NOT_AVAILABLE: 'not available'
+  Dpws\SiteHealth\Info\Provider\ServerProvider:
+    SECTION_SERVER: Server
+    SECTION_PHP_EXTENSIONS: 'PHP extensions'
+    FIELD_OS: 'Operating system'
+    FIELD_ARCHITECTURE: 'Server architecture'
+    FIELD_WEB_SERVER: 'Web server'
+    FIELD_PHP_VERSION: 'PHP version'
+    FIELD_PHP_SAPI: 'PHP SAPI'
+    FIELD_CURL_VERSION: 'cURL version'
+    FIELD_OPENSSL_VERSION: 'OpenSSL version (from cURL)'
+    FIELD_ICU_VERSION: 'ICU version (from intl)'
+    FIELD_OPCACHE: 'Is OPcache enabled?'
+    NOT_AVAILABLE: 'not available'
+  Dpws\SiteHealth\Info\Provider\TimeProvider:
+    SECTION_TIME: 'Date and time'
+    SECTION_TIME_DESCRIPTION: 'The time on this server when the tab was opened. The box at the top of this tab compares it with the clock of this browser.'
+    FIELD_TIMEZONE: 'PHP timezone'
+    FIELD_SERVER_TIME: 'Server time'
+    FIELD_SERVER_TIME_UTC: 'Server time in UTC'
+    FIELD_UNIX_TIMESTAMP: 'Unix timestamp'
+  Dpws\SiteHealth\Info\Provider\PackagesProvider:
+    SECTION_PACKAGES_DIRECT: 'Required by the project'
+    SECTION_PACKAGES_DIRECT_DESCRIPTION: 'The packages in the require section of the composer.json of this project.'
+    SECTION_PACKAGES_SILVERSTRIPE: 'Silverstripe modules and themes'
+    SECTION_PACKAGES_OTHER: 'Other packages'
+    SECTION_PACKAGES_DEV: 'Development packages'
+  Dpws\SiteHealth\Info\Provider\DatabaseProvider:
+    SECTION_DATABASE: Database
+    FIELD_DRIVER: 'Database class (SS_DATABASE_CLASS)'
+    FIELD_PRODUCT: 'Database server'
+    FIELD_SERVER_VERSION: 'Server version'
+    FIELD_CLIENT_VERSION: 'Client library version'
+    NOT_AVAILABLE: 'not available'
+  Dpws\SiteHealth\Info\Provider\ContentProvider:
+    SECTION_CONTENT: Content
+    SECTION_CONTENT_DESCRIPTION: 'Counted through the ORM when this tab is opened. Counts for modules that are not installed are left out.'
+    FIELD_PAGES: 'Pages (draft)'
+    FIELD_PAGES_PUBLISHED: 'Pages (published)'
+    FIELD_ELEMENTAL_BLOCKS: 'Elemental blocks'
+    FIELD_ELEMENTAL_BLOCK_TYPES: 'Elemental block types in use'
+    FIELD_FILES: Files
+    FIELD_FOLDERS: Folders
+    FIELD_MEMBERS: 'Users (members)'
+    FIELD_GROUPS: Groups
+    FIELD_ADMINISTRATORS: Administrators
+    FIELD_LOCALES: Locales
+    FIELD_LOCALE_CODES: 'Locale codes'
+    COULD_NOT_READ: 'could not be read'
+  Dpws\SiteHealth\Info\Provider\FilesystemProvider:
+    SECTION_FILESYSTEM: Filesystem
+    FIELD_PROCESS_USER: 'PHP runs as'
+    FIELD_PROJECT: 'Project folder'
+    FIELD_PROJECT_PATH: 'Project folder location'
+    FIELD_PUBLIC: 'Public folder'
+    FIELD_PUBLIC_PATH: 'Public folder location'
+    FIELD_ASSETS: 'Assets folder'
+    FIELD_ASSETS_PATH: 'Assets folder location'
+    FIELD_TEMP: 'Temp folder'
+    FIELD_TEMP_PATH: 'Temp folder location'
+    FIELD_LOG: 'Log folder'
+    FIELD_LOG_PATH: 'Log folder location'
+    FIELD_PUBLIC_INDEX: 'Does public/index.php exist?'
+    FIELD_PUBLIC_HTACCESS: 'Does public/.htaccess exist?'
+    FIELD_PUBLIC_WEB_CONFIG: 'Does public/web.config exist?'
+    FIELD_ASSETS_HTACCESS: 'Does the assets folder have an .htaccess file?'
+    FIELD_RESOURCES_METHOD: 'How module resources are exposed'
+    MISSING: missing
+    WRITABLE: writable
+    READ_ONLY: read-only
+    NOT_AVAILABLE: 'not available'
+  Dpws\SiteHealth\Info\Provider\EnvironmentProvider:
+    SECTION_ENVIRONMENT: 'Environment variables'
+    SECTION_ENVIRONMENT_DESCRIPTION: 'Only a fixed list of variables is looked at. Secrets are shown as set or not set, never with their value.'
+    SET: set
+    NOT_SET: 'not set'
+    SET_WITH_SCHEME: 'set ({scheme})'
+  Dpws\SiteHealth\Info\Provider\EmailProvider:
+    SECTION_EMAIL: Email
+    FIELD_TRANSPORT: 'Mail transport'
+    FIELD_TRANSPORT_ADDRESS: 'Mail server address'
+    FIELD_DSN_CONFIGURED: 'Is MAILER_DSN set?'
+    FIELD_DEFAULT_SENDER: 'Default sender (admin_email)'
+    FIELD_REDIRECTED_TO: 'Addresses all email is redirected to'
+    INVALID: 'invalid configuration'
+    NOT_AVAILABLE: 'not available'
+  Dpws\SiteHealth\Info\Provider\HealthResultsProvider:
+    SECTION_HEALTH: 'Health check results'
+    FIELD_SCORE: 'Overall health'
+    FIELD_CHECKS_PASSED: 'Checks passed'
+    FIELD_CRITICAL: 'Critical issues'
+    FIELD_WARNINGS: Warnings
   Dpws\SiteHealth\Check\Category:
     security: Security
     cms: 'Silverstripe & packages'
@@ -28,7 +160,6 @@ en:
     CHECK_FAILED_DESCRIPTION: 'The check threw an error. The details were written to the error log.'
   Dpws\SiteHealth\Check\SilverstripeVersionCheck:
     TITLE: 'Silverstripe version'
-    BADGE: Security
     LABEL_GOOD: 'Your version of Silverstripe is up to date'
     LABEL_UPDATE: 'A newer version of Silverstripe is available'
     LABEL_UNKNOWN: 'The Silverstripe version could not be checked'
@@ -41,7 +172,6 @@ en:
     ACTION_CHANGELOGS: 'Silverstripe changelogs'
   Dpws\SiteHealth\Check\PhpVersionCheck:
     TITLE: 'PHP version'
-    BADGE: Environment
     LABEL_GOOD: 'PHP {version} is a supported version'
     LABEL_REQUIREMENT_FAILED: 'PHP {version} does not meet the requirements of Silverstripe'
     LABEL_EOL: 'PHP {branch} no longer receives security fixes'
@@ -62,7 +192,6 @@ en:
     ACTION_SUPPORTED_VERSIONS: 'Supported PHP versions'
   Dpws\SiteHealth\Check\ComposerPackagesCheck:
     TITLE: 'Composer packages'
-    BADGE: Security
     LABEL_GOOD: 'Your Composer packages are up to date'
     LABEL_UPDATES: 'Some Composer packages can be updated'
     LABEL_UNKNOWN: 'The Composer packages could not be checked'
@@ -77,14 +206,12 @@ en:
     ACTION_UPDATING: 'Updating packages with Composer'
   Dpws\SiteHealth\Check\MemoryLimitCheck:
     TITLE: 'PHP memory limit'
-    BADGE: Environment
     LABEL_GOOD: 'The PHP memory limit is {limit}'
     LABEL_TOO_LOW: 'The PHP memory limit ({limit}) is below the required {minimum}'
     LABEL_UNKNOWN: 'The PHP memory limit "{limit}" could not be interpreted'
     DESCRIPTION: 'Silverstripe requires a PHP memory_limit of at least {minimum}. Set it in the php.ini or PHP-FPM pool of the PHP that serves the website.'
   Dpws\SiteHealth\Check\DatabaseVersionCheck:
     TITLE: 'Database server version'
-    BADGE: Environment
     LABEL_GOOD: 'Your database server ({product} {version}) is supported'
     LABEL_BELOW_MINIMUM: '{product} {version} is older than the minimum Silverstripe supports ({minimum})'
     LABEL_EOL: '{product} {cycle} no longer receives security fixes'
@@ -97,7 +224,6 @@ en:
     DETAIL_SUPPORT_UNKNOWN: 'The support status of this database version could not be checked (endoflife.date was not reachable).'
   Dpws\SiteHealth\Check\PublicFilesCheck:
     TITLE: 'Files in the web root'
-    BADGE: Security
     LABEL_GOOD: 'No unexpected files were found in the web root'
     LABEL_CRITICAL: 'Sensitive files were found in the web root'
     LABEL_RECOMMENDED: 'Unexpected files were found in the web root'
@@ -109,7 +235,6 @@ en:
     DETAIL_TRUNCATED: 'The scan was cut short because the web root holds too many entries.'
   Dpws\SiteHealth\Check\ResourcesDirectoryCheck:
     TITLE: 'Resources folder'
-    BADGE: Security
     LABEL_GOOD: 'Module resources are served from the {dir} folder'
     LABEL_MISSING: 'The resources folder {dir} does not exist in the web root'
     LABEL_STALE: 'An old resources folder is still in the web root: {dirs}'
@@ -122,7 +247,6 @@ en:
     ACTION_DOCUMENTATION: 'Silverstripe documentation: exposing module resources'
   Dpws\SiteHealth\Check\WebRootCheck:
     TITLE: 'Web server document root'
-    BADGE: Security
     LABEL_GOOD: 'The web server document root is the public folder'
     LABEL_EXPOSES_PROJECT: 'The web server document root contains the whole project'
     LABEL_DIFFERENT: 'The web server document root is not the public folder'
@@ -132,7 +256,6 @@ en:
     DETAIL_PUBLIC: 'Public folder: {path}'
   Dpws\SiteHealth\Check\FileUploadsCheck:
     TITLE: 'File uploads'
-    BADGE: Environment
     LABEL_GOOD: 'Files can be uploaded'
     LABEL_DISABLED: 'File uploads are disabled in PHP'
     LABEL_TMP_NOT_WRITABLE: 'PHP cannot store uploaded files temporarily'
@@ -143,7 +266,6 @@ en:
     DETAIL_TMP_NOT_WRITABLE: 'Temporary upload folder {path} is not writable'
   Dpws\SiteHealth\Check\SecurityAdvisoriesCheck:
     TITLE: 'Known vulnerabilities'
-    BADGE: Security
     LABEL_GOOD: 'No known vulnerabilities were found in the installed packages'
     LABEL_FOUND: 'Known vulnerabilities were found in the installed packages ({count})'
     LABEL_UNKNOWN: 'The installed packages could not be checked for known vulnerabilities'
@@ -156,7 +278,6 @@ en:
     DETAIL_UNAVAILABLE: 'Could not be looked up: {count} (no connection to packagist.org)'
   Dpws\SiteHealth\Check\DevPackagesCheck:
     TITLE: 'Development packages'
-    BADGE: Security
     LABEL_NONE: 'No development packages are installed'
     LABEL_LIVE: 'Development packages are installed on a live site ({count})'
     LABEL_NON_LIVE: 'Development packages are installed ({count}), as expected outside a live site'
@@ -165,7 +286,6 @@ en:
     DETAIL_MORE: 'And {count} more'
   Dpws\SiteHealth\Check\HttpsCheck:
     TITLE: HTTPS
-    BADGE: Security
     LABEL_GOOD: 'Your site is served over HTTPS'
     LABEL_MIXED: 'The site is served over HTTPS, but its base URL is plain http'
     LABEL_PROXY: 'HTTPS ends at a proxy that Silverstripe does not trust'
@@ -176,7 +296,6 @@ en:
     DETAIL_PROXY: 'The proxy reports an HTTPS connection, but Silverstripe treats the request as plain HTTP. Set SS_TRUSTED_PROXY_IPS (and, if needed, SS_TRUSTED_PROXY_PROTOCOL_HEADER) in the .env file.'
   Dpws\SiteHealth\Check\DiskSpaceCheck:
     TITLE: 'Free disk space'
-    BADGE: Environment
     LABEL_GOOD: 'There is enough free disk space'
     LABEL_LOW: 'Free disk space is getting low ({free} left)'
     LABEL_CRITICAL: 'Free disk space is nearly exhausted ({free} left)'
@@ -189,7 +308,6 @@ en:
     FOLDER_TEMP: Temp
   Dpws\SiteHealth\Check\EmailTransportCheck:
     TITLE: 'Email sending'
-    BADGE: Environment
     LABEL_SMTP_OK: 'The mail server accepted a connection ({transport})'
     LABEL_SMTP_FAILED: 'The mail server could not be reached ({transport})'
     LABEL_SENDMAIL_OK: 'Email is sent with the local sendmail program'
@@ -208,7 +326,6 @@ en:
     DETAIL_INVALID: 'MAILER_DSN could not be turned into a mail transport. Check that it has the form scheme://user:password@host:port.'
   Dpws\SiteHealth\Check\EmailAddressesCheck:
     TITLE: 'Email addresses'
-    BADGE: Environment
     LABEL_GOOD: 'The default sender address is set'
     LABEL_NO_ADMIN: 'No default sender address is configured'
     LABEL_INVALID_ADMIN: 'The default sender address is not a valid email address'
@@ -220,7 +337,6 @@ en:
     DETAIL_REDIRECTED_DEV: 'All outgoing email is redirected to {count} address(es), as intended for development.'
   Dpws\SiteHealth\Check\AllowedHostsCheck:
     TITLE: 'Allowed hosts'
-    BADGE: Security
     LABEL_GOOD: 'Allowed hosts are configured'
     LABEL_NOT_SET: 'SS_ALLOWED_HOSTS is not set'
     LABEL_WILDCARD: 'Every host name is accepted (SS_ALLOWED_HOSTS is *)'
@@ -235,7 +351,6 @@ en:
     DETAIL_BASE_URL: 'The base URL uses {host}, which is not in the list'
   Dpws\SiteHealth\Check\ErrorLogCheck:
     TITLE: 'Error log'
-    BADGE: Environment
     LABEL_GOOD: 'Warnings and errors are written to a log'
     LABEL_NONE: 'No log destination is configured'
     LABEL_NONE_DEV: 'No log file is configured (errors are shown on screen in development)'
@@ -253,7 +368,6 @@ en:
     DETAIL_LARGE: 'Rotate or archive it, for example with logrotate.'
   Dpws\SiteHealth\Check\WritableDirectoriesCheck:
     TITLE: 'Writable directories'
-    BADGE: Environment
     LABEL_GOOD: 'Silverstripe can write to its assets and temp folders'
     LABEL_FAILED: 'Silverstripe cannot write to some folders'
     DESCRIPTION: 'The web server user needs write access to the assets folder (uploads) and the temp folder (manifest and template caches). Fix the ownership or permissions of any folder listed as not writable.'
@@ -263,21 +377,19 @@ en:
     NAME_TEMP: Temp
   Dpws\SiteHealth\Check\EnvironmentTypeCheck:
     TITLE: 'Environment type'
-    BADGE: Security
     LABEL_LIVE: 'The site runs in live mode'
     DESCRIPTION_LIVE: 'In live mode error details are hidden from visitors and developer tools under dev/ are restricted to administrators.'
     LABEL_NOT_LIVE: 'The site runs in {type} mode'
-    DESCRIPTION_NOT_LIVE: 'SS_ENVIRONMENT_TYPE is set to "{type}". In dev mode errors are shown to visitors and the developer tools under dev/ are available without logging in. Production sites should use "live". Ignore this on staging or local machines.'
+    DESCRIPTION_DEV: 'SS_ENVIRONMENT_TYPE is set to "dev". In dev mode errors are shown to visitors and the developer tools under dev/ are available without logging in. Production sites should use "live". Ignore this on a local machine.'
+    DESCRIPTION_TEST: 'SS_ENVIRONMENT_TYPE is set to "test", which is meant for staging and QA sites. Production sites should use "live". Ignore this on a staging site.'
   Dpws\SiteHealth\Check\DefaultAdminCheck:
     TITLE: 'Default admin account'
-    BADGE: Security
     LABEL_NONE: 'No default admin account is configured'
     LABEL_LIVE: 'A default admin account is configured on a live site'
     LABEL_NON_LIVE: 'A default admin account is configured (not a live site)'
     DESCRIPTION: 'SS_DEFAULT_ADMIN_USERNAME and SS_DEFAULT_ADMIN_PASSWORD create an administrator that bypasses normal member management. They are meant for development. On a live site, create named admin accounts and remove these variables from the .env file.'
   Dpws\SiteHealth\Check\PhpExtensionsCheck:
     TITLE: 'PHP extensions'
-    BADGE: Environment
     LABEL_REQUIRED_MISSING: 'Required PHP extensions are missing'
     LABEL_RECOMMENDED_MISSING: 'Some recommended PHP extensions are missing'
     LABEL_GOOD: 'All required and recommended PHP extensions are available'

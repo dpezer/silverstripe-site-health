@@ -72,7 +72,6 @@ class DatabaseVersionCheck implements HealthCheck
 
     public function run(): CheckResult
     {
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
 
         $server = $this->getServerInfo();
@@ -83,7 +82,6 @@ class DatabaseVersionCheck implements HealthCheck
                 status: Status::Recommended,
                 label: _t(self::class . '.LABEL_UNKNOWN', self::class . '.LABEL_UNKNOWN'),
                 description: $description,
-                badge: $badge,
             );
         }
 
@@ -111,7 +109,6 @@ class DatabaseVersionCheck implements HealthCheck
                         $params + ['minimum' => $required]
                     ),
                     description: $description,
-                    badge: $badge,
                     details: $details,
                 );
             }
@@ -149,7 +146,6 @@ class DatabaseVersionCheck implements HealthCheck
             status: $status,
             label: $label,
             description: $description,
-            badge: $badge,
             details: $details,
         );
     }

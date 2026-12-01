@@ -25,7 +25,6 @@ class FileUploadsCheck implements HealthCheck
 
     public function run(): CheckResult
     {
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
 
         $uploadMax = (string) $this->getIni('upload_max_filesize');
@@ -42,7 +41,6 @@ class FileUploadsCheck implements HealthCheck
                 status: Status::Critical,
                 label: _t(self::class . '.LABEL_DISABLED', self::class . '.LABEL_DISABLED'),
                 description: $description,
-                badge: $badge,
                 details: $details,
             );
         }
@@ -59,7 +57,6 @@ class FileUploadsCheck implements HealthCheck
                 status: Status::Critical,
                 label: _t(self::class . '.LABEL_TMP_NOT_WRITABLE', self::class . '.LABEL_TMP_NOT_WRITABLE'),
                 description: $description,
-                badge: $badge,
                 details: $details,
             );
         }
@@ -73,7 +70,6 @@ class FileUploadsCheck implements HealthCheck
                 status: Status::Recommended,
                 label: _t(self::class . '.LABEL_POST_TOO_SMALL', self::class . '.LABEL_POST_TOO_SMALL'),
                 description: $description,
-                badge: $badge,
                 details: $details,
             );
         }
@@ -83,7 +79,6 @@ class FileUploadsCheck implements HealthCheck
             status: Status::Good,
             label: _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD'),
             description: $description,
-            badge: $badge,
             details: $details,
         );
     }

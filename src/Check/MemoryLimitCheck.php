@@ -33,7 +33,6 @@ class MemoryLimitCheck implements HealthCheck
 
     public function run(): CheckResult
     {
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $limit = $this->getMemoryLimit();
         $minimum = (string) static::config()->get('minimum');
         $bytes = self::toBytes($limit);
@@ -45,7 +44,6 @@ class MemoryLimitCheck implements HealthCheck
                 status: Status::Recommended,
                 label: _t(self::class . '.LABEL_UNKNOWN', self::class . '.LABEL_UNKNOWN', $params),
                 description: _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION', $params),
-                badge: $badge,
             );
         }
 
@@ -56,7 +54,6 @@ class MemoryLimitCheck implements HealthCheck
                 status: Status::Critical,
                 label: _t(self::class . '.LABEL_TOO_LOW', self::class . '.LABEL_TOO_LOW', $params),
                 description: _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION', $params),
-                badge: $badge,
             );
         }
 
@@ -65,7 +62,6 @@ class MemoryLimitCheck implements HealthCheck
             status: Status::Good,
             label: _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD', $params),
             description: _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION', $params),
-            badge: $badge,
         );
     }
 

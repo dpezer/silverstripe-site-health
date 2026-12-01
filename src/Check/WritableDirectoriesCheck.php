@@ -41,7 +41,6 @@ class WritableDirectoriesCheck implements HealthCheck
                 ? _t(self::class . '.LABEL_FAILED', self::class . '.LABEL_FAILED')
                 : _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD'),
             description: _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION'),
-            badge: _t(self::class . '.BADGE', self::class . '.BADGE'),
             details: $details,
         );
     }

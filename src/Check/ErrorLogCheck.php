@@ -54,7 +54,6 @@ class ErrorLogCheck implements HealthCheck
     public function run(): CheckResult
     {
         $live = $this->isLive();
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
 
         $handlers = $this->getHandlers();
@@ -64,7 +63,6 @@ class ErrorLogCheck implements HealthCheck
                 status: Status::Good,
                 label: _t(self::class . '.LABEL_CUSTOM', self::class . '.LABEL_CUSTOM'),
                 description: $description,
-                badge: $badge,
                 details: [_t(self::class . '.DETAIL_CUSTOM', self::class . '.DETAIL_CUSTOM')],
             );
         }
@@ -81,7 +79,6 @@ class ErrorLogCheck implements HealthCheck
                     ? _t(self::class . '.LABEL_NONE', self::class . '.LABEL_NONE')
                     : _t(self::class . '.LABEL_NONE_DEV', self::class . '.LABEL_NONE_DEV'),
                 description: $description,
-                badge: $badge,
                 details: [_t(self::class . '.DETAIL_NONE_HOW', self::class . '.DETAIL_NONE_HOW')],
             );
         }
@@ -143,7 +140,6 @@ class ErrorLogCheck implements HealthCheck
                 status: Status::Good,
                 label: _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD'),
                 description: $description,
-                badge: $badge,
                 details: $details,
             );
         }
@@ -156,7 +152,6 @@ class ErrorLogCheck implements HealthCheck
             status: $problems[0][0],
             label: _t(self::class . '.' . $problems[0][1], self::class . '.' . $problems[0][1]),
             description: $description,
-            badge: $badge,
             details: $details,
         );
     }

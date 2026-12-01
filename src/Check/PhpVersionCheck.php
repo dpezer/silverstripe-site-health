@@ -75,7 +75,6 @@ class PhpVersionCheck implements HealthCheck
         $branch = Versions::major($version) . '.' . Versions::minor($version);
         $package = (string) static::config()->get('requirement_package');
         $requirement = $this->getPhpRequirement($package);
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $actions = [
             [
                 'title' => _t(self::class . '.ACTION_REQUIREMENTS', self::class . '.ACTION_REQUIREMENTS'),
@@ -113,7 +112,6 @@ class PhpVersionCheck implements HealthCheck
                         self::class . '.DESCRIPTION_REQUIREMENT_FAILED',
                         ['package' => $package, 'requirement' => $requirement]
                     ),
-                    badge: $badge,
                     actions: $actions,
                     details: $details,
                 );
@@ -146,7 +144,7 @@ class PhpVersionCheck implements HealthCheck
         if ($cycles === null) {
             $details[] = _t(self::class . '.DETAIL_SUPPORT_UNKNOWN', self::class . '.DETAIL_SUPPORT_UNKNOWN');
 
-            return new CheckResult($this->getID(), $status, $label, $description, $badge, $actions, $details);
+            return new CheckResult($this->getID(), $status, $label, $description, actions: $actions, details: $details);
         }
 
         $eol = null;
@@ -182,7 +180,7 @@ class PhpVersionCheck implements HealthCheck
             $details[] = _t(self::class . '.DETAIL_NEWEST', self::class . '.DETAIL_NEWEST', ['branch' => $newest]);
         }
 
-        return new CheckResult($this->getID(), $status, $label, $description, $badge, $actions, $details);
+        return new CheckResult($this->getID(), $status, $label, $description, actions: $actions, details: $details);
     }
 
     /**

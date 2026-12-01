@@ -20,7 +20,7 @@ use Throwable;
  * Only package names are sent. Nothing about this site, its URL or its users leaves the server. Results are
  * cached, and failures are cached briefly too so an offline server does not retry on every page load.
  */
-class RemoteReleaseData implements ReleaseData
+class RemoteReleaseData implements ReleaseData, ReportsDataAge
 {
     use Configurable;
 
@@ -83,6 +83,14 @@ class RemoteReleaseData implements ReleaseData
 
     private ?CacheInterface $cache;
 
+    /**
+     * When the oldest information used in this request was fetched, and whether any of it has no known time (cached
+     * before the time was recorded).
+     */
+    private ?int $oldest = null;
+
+    private bool $unknownAge = false;
+
     private ?LoggerInterface $logger;
 
     public function __construct(
@@ -114,6 +122,7 @@ class RemoteReleaseData implements ReleaseData
 
             $cached = $cache->get($this->packagistCacheKey($package));
             if (is_array($cached)) {
+                $this->seen($cached);
                 $result[$package] = $cached['data'];
             } else {
                 $urls[$package] = sprintf((string) static::config()->get('packagist_url'), $package);
@@ -143,6 +152,7 @@ class RemoteReleaseData implements ReleaseData
 
             $cached = $cache->get($this->advisoryCacheKey($package));
             if (is_array($cached)) {
+                $this->seen($cached);
                 $result[$package] = $cached['data'];
             } else {
                 $uncached[] = $package;
@@ -212,6 +222,8 @@ class RemoteReleaseData implements ReleaseData
         $key = 'cycles_' . $product;
         $cached = $cache->get($key);
         if (is_array($cached)) {
+            $this->seen($cached);
+
             return $cached['data'];
         }
 
@@ -324,11 +336,39 @@ class RemoteReleaseData implements ReleaseData
 
     private function store(string $key, ?array $data): void
     {
+        $entry = ['data' => $data, 'at' => time()];
         $this->getCache()->set(
             $key,
-            ['data' => $data],
+            $entry,
             (int) static::config()->get($data === null ? 'failure_lifetime' : 'cache_lifetime')
         );
+        $this->seen($entry);
+    }
+
+    public function getOldestDataTimestamp(): ?int
+    {
+        return $this->unknownAge ? null : $this->oldest;
+    }
+
+    /**
+     * Notes how old an entry is. A failure that was remembered is not information, so it does not count.
+     *
+     * @param array{data: mixed, at?: int} $entry
+     */
+    private function seen(array $entry): void
+    {
+        if (($entry['data'] ?? null) === null) {
+            return;
+        }
+
+        $at = $entry['at'] ?? null;
+        if (!is_int($at)) {
+            $this->unknownAge = true;
+
+            return;
+        }
+
+        $this->oldest = $this->oldest === null ? $at : min($this->oldest, $at);
     }
 
     private function packagistCacheKey(string $package): string

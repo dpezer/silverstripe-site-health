@@ -41,6 +41,38 @@ class EnvironmentTypeCheckTest extends HealthTestCase
         $this->assertSame($expected, $check->run()->status);
     }
 
+    public function testTheDescriptionMatchesTheMode(): void
+    {
+        $create = static fn (string $type, string $host) => new class ($type, $host) extends EnvironmentTypeCheck {
+            public function __construct(private string $type, private string $host)
+            {
+            }
+
+            protected function getEnvironmentType(): string
+            {
+                return $this->type;
+            }
+
+            protected function getHostName(): string
+            {
+                return $this->host;
+            }
+        };
+
+        $test = $create('test', 'staging.example.com')->run();
+        $this->assertStringContainsString('staging', $test->description);
+        $this->assertStringNotContainsString(
+            'dev mode',
+            $test->description,
+            'test mode does not show errors or open the dev tools'
+        );
+        $this->assertStringContainsString('test mode', $test->label);
+
+        $dev = $create('dev', 'mysite.local')->run();
+        $this->assertStringContainsString('In dev mode errors are shown', $dev->description);
+        $this->assertStringContainsString('dev mode', $dev->label);
+    }
+
     public static function provideHosts(): array
     {
         return [

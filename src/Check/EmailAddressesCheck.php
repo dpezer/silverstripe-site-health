@@ -30,7 +30,6 @@ class EmailAddressesCheck implements HealthCheck
     public function run(): CheckResult
     {
         $live = $this->isLive();
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
 
         $address = $this->getAdminEmail();
@@ -79,7 +78,6 @@ class EmailAddressesCheck implements HealthCheck
                 status: Status::Good,
                 label: _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD'),
                 description: $description,
-                badge: $badge,
                 details: $details,
             );
         }
@@ -92,7 +90,6 @@ class EmailAddressesCheck implements HealthCheck
             status: $problems[0][0],
             label: $problems[0][1],
             description: $description,
-            badge: $badge,
             details: $details,
         );
     }

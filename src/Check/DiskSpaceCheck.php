@@ -45,7 +45,6 @@ class DiskSpaceCheck implements HealthCheck
 
     public function run(): CheckResult
     {
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
         $critical = (int) static::config()->get('critical_free_bytes');
         $recommended = (int) static::config()->get('recommended_free_bytes');
@@ -76,7 +75,6 @@ class DiskSpaceCheck implements HealthCheck
                 status: Status::Recommended,
                 label: _t(self::class . '.LABEL_UNKNOWN', self::class . '.LABEL_UNKNOWN'),
                 description: $description,
-                badge: $badge,
                 details: $details,
             );
         }
@@ -96,7 +94,7 @@ class DiskSpaceCheck implements HealthCheck
             $label = _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD');
         }
 
-        return new CheckResult($this->getID(), $status, $label, $description, $badge, [], $details);
+        return new CheckResult($this->getID(), $status, $label, $description, details: $details);
     }
 
     /**

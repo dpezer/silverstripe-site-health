@@ -34,7 +34,6 @@ class HttpsCheck implements HealthCheck
 
     public function run(): CheckResult
     {
-        $badge = _t(self::class . '.BADGE', self::class . '.BADGE');
         $description = _t(self::class . '.DESCRIPTION', self::class . '.DESCRIPTION');
         $environment = $this->getEnvironmentType();
         $baseUrl = strtolower($this->getBaseUrl());
@@ -47,7 +46,6 @@ class HttpsCheck implements HealthCheck
                     status: Status::Recommended,
                     label: _t(self::class . '.LABEL_MIXED', self::class . '.LABEL_MIXED'),
                     description: $description,
-                    badge: $badge,
                     details: [_t(self::class . '.DETAIL_BASE_URL_HTTP', self::class . '.DETAIL_BASE_URL_HTTP')],
                 );
             }
@@ -57,7 +55,6 @@ class HttpsCheck implements HealthCheck
                 status: Status::Good,
                 label: _t(self::class . '.LABEL_GOOD', self::class . '.LABEL_GOOD'),
                 description: $description,
-                badge: $badge,
             );
         }
 
@@ -67,7 +64,6 @@ class HttpsCheck implements HealthCheck
                 status: Status::Recommended,
                 label: _t(self::class . '.LABEL_PROXY', self::class . '.LABEL_PROXY'),
                 description: $description,
-                badge: $badge,
                 details: [_t(self::class . '.DETAIL_PROXY', self::class . '.DETAIL_PROXY')],
             );
         }
@@ -85,7 +81,6 @@ class HttpsCheck implements HealthCheck
                 ? _t(self::class . '.LABEL_NOT_REQUIRED', self::class . '.LABEL_NOT_REQUIRED')
                 : _t(self::class . '.LABEL_NOT_HTTPS', self::class . '.LABEL_NOT_HTTPS'),
             description: $description,
-            badge: $badge,
         );
     }
 
