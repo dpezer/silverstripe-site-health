@@ -1,0 +1,38 @@
+---
+Name: dpws-site-health
+---
+Dpws\SiteHealth\Check\CheckRegistry:
+  # Add your own checks from any module by appending a class that implements
+  # Dpws\SiteHealth\Check\HealthCheck. Use disabled_checks (class name or check ID) to switch one off.
+  checks:
+    - Dpws\SiteHealth\Check\SilverstripeVersionCheck
+    - Dpws\SiteHealth\Check\ComposerPackagesCheck
+    - Dpws\SiteHealth\Check\SecurityAdvisoriesCheck
+    - Dpws\SiteHealth\Check\PhpVersionCheck
+    - Dpws\SiteHealth\Check\PhpExtensionsCheck
+    - Dpws\SiteHealth\Check\MemoryLimitCheck
+    - Dpws\SiteHealth\Check\FileUploadsCheck
+    - Dpws\SiteHealth\Check\DatabaseVersionCheck
+    - Dpws\SiteHealth\Check\EmailTransportCheck
+    - Dpws\SiteHealth\Check\EmailAddressesCheck
+    - Dpws\SiteHealth\Check\WritableDirectoriesCheck
+    - Dpws\SiteHealth\Check\DiskSpaceCheck
+    - Dpws\SiteHealth\Check\ErrorLogCheck
+    - Dpws\SiteHealth\Check\HttpsCheck
+    - Dpws\SiteHealth\Check\WebRootCheck
+    - Dpws\SiteHealth\Check\AllowedHostsCheck
+    - Dpws\SiteHealth\Check\PublicFilesCheck
+    - Dpws\SiteHealth\Check\ResourcesDirectoryCheck
+    - Dpws\SiteHealth\Check\EnvironmentTypeCheck
+    - Dpws\SiteHealth\Check\DefaultAdminCheck
+    - Dpws\SiteHealth\Check\DevPackagesCheck
+
+SilverStripe\Core\Injector\Injector:
+  # Source of "latest release" information. Swap the class for your own ReleaseData implementation
+  # (e.g. a private Satis mirror) or one that never leaves the server.
+  Dpws\SiteHealth\Version\ReleaseData:
+    class: Dpws\SiteHealth\Version\RemoteReleaseData
+  Psr\SimpleCache\CacheInterface.sitehealth:
+    factory: SilverStripe\Core\Cache\CacheFactory
+    constructor:
+      namespace: "sitehealth"

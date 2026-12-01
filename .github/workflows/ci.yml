@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }}, Silverstripe ${{ matrix.silverstripe }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # PHP 8.5 is only supported by Silverstripe 6.2 and newer (see the server requirements in the docs)
+        include:
+          - { php: '8.3', silverstripe: '6.1' }
+          - { php: '8.4', silverstripe: '6.1' }
+          - { php: '8.3', silverstripe: '6.2' }
+          - { php: '8.4', silverstripe: '6.2' }
+          - { php: '8.5', silverstripe: '6.2' }
+          - { php: '8.3', silverstripe: '6.3' }
+          - { php: '8.4', silverstripe: '6.3' }
+          - { php: '8.5', silverstripe: '6.3' }
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: ctype, curl, dom, fileinfo, gd, hash, intl, json, mbstring, mysqli, simplexml, tokenizer, xml
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          composer require "silverstripe/framework:~${{ matrix.silverstripe }}.0" --no-update --no-interaction
+          composer update --no-interaction --no-progress
+
+      # The tests never open a database connection
+      - name: Run the tests
+        run: vendor/bin/phpunit
+
+  coding-standards:
+    name: Coding standards
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: ctype, curl, dom, fileinfo, gd, hash, intl, json, mbstring, mysqli, simplexml, tokenizer, xml
+          coverage: none
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress
+
+      - name: Check PSR-12
+        run: vendor/bin/phpcs

@@ -1,0 +1,285 @@
+en:
+  Dpws\SiteHealth\Admin\SiteHealthAdmin:
+    MENUTITLE: 'Site Health'
+    TITLE: 'Health check'
+    PERMISSION_VIEW: 'View site health information'
+    GROUP_CRITICAL: 'Critical issues'
+    GROUP_RECOMMENDED: 'Recommended improvements'
+    GROUP_GOOD: 'Passed checks'
+    STATUS_GOOD: Good
+    STATUS_ATTENTION: 'Needs attention'
+    LAST_CHECKED: 'Last checked:'
+    CARD_OVERALL: 'Overall health'
+    CARD_PASSED: 'Checks passed'
+    CARD_WARNINGS: Warnings
+    CARD_CRITICAL: 'Critical issues'
+    CATEGORIES: Categories
+    ISSUES: Issues
+  Dpws\SiteHealth\Check\Category:
+    security: Security
+    cms: 'Silverstripe & packages'
+    server: 'Server & PHP'
+    database: Database
+    files: 'Files & Storage'
+    email: Email
+    performance: Performance
+  Dpws\SiteHealth\Check\HealthRunner:
+    CHECK_FAILED: 'The check "{title}" could not be completed'
+    CHECK_FAILED_DESCRIPTION: 'The check threw an error. The details were written to the error log.'
+  Dpws\SiteHealth\Check\SilverstripeVersionCheck:
+    TITLE: 'Silverstripe version'
+    BADGE: Security
+    LABEL_GOOD: 'Your version of Silverstripe is up to date'
+    LABEL_UPDATE: 'A newer version of Silverstripe is available'
+    LABEL_UNKNOWN: 'The Silverstripe version could not be checked'
+    DESCRIPTION: 'New releases bring security fixes and bug fixes. Read the changelog before upgrading and test the update on a copy of the site first.'
+    DETAIL_CURRENT: '{package} {installed} is the latest release'
+    DETAIL_UPDATE: '{package} {installed} can be updated to {latest}'
+    DETAIL_NEW_MAJOR: '{package} {installed} is the latest release of its major version, but a newer major version is available: {latest}'
+    DETAIL_UNSTABLE: '{package} {installed} is not a stable release, so it cannot be compared with the latest release'
+    DETAIL_UNKNOWN: '{package} {installed} could not be compared because the latest release could not be retrieved from Packagist'
+    ACTION_CHANGELOGS: 'Silverstripe changelogs'
+  Dpws\SiteHealth\Check\PhpVersionCheck:
+    TITLE: 'PHP version'
+    BADGE: Environment
+    LABEL_GOOD: 'PHP {version} is a supported version'
+    LABEL_REQUIREMENT_FAILED: 'PHP {version} does not meet the requirements of Silverstripe'
+    LABEL_EOL: 'PHP {branch} no longer receives security fixes'
+    LABEL_EOL_SOON: 'PHP {branch} reaches end of life on {date}'
+    DESCRIPTION_GOOD: 'A PHP version that is still supported keeps receiving security fixes, and newer releases tend to run the site faster.'
+    DESCRIPTION_REQUIREMENT_FAILED: 'The installed {package} requires PHP {requirement}. Update the PHP version used by the web server; the site may be broken until you do.'
+    DESCRIPTION_EOL: 'This PHP branch has reached end of life, so known vulnerabilities are no longer fixed. Upgrade to a supported version of PHP that Silverstripe also supports.'
+    DESCRIPTION_EOL_SOON: 'Plan an upgrade to a newer version of PHP that Silverstripe supports before security fixes stop.'
+    DETAIL_INSTALLED: 'Installed: PHP {version} ({sapi})'
+    DETAIL_REQUIREMENT: 'Required by {package}: PHP {requirement}'
+    DETAIL_EOL: 'PHP {branch} receives security fixes until {date}'
+    DETAIL_NEWEST: 'Newest PHP branch: {branch}'
+    DETAIL_SUPPORT_UNKNOWN: 'The support status of this PHP branch could not be checked (endoflife.date was not reachable).'
+    LABEL_UNSUPPORTED: 'PHP {branch} is not officially supported by Silverstripe {framework}'
+    DESCRIPTION_UNSUPPORTED: 'The Silverstripe server requirements do not list this PHP version as supported for the installed Silverstripe version. It may work, but use a listed PHP version or update Silverstripe to be sure.'
+    DETAIL_SUPPORTED: 'Silverstripe {framework} supports PHP {branches}'
+    ACTION_REQUIREMENTS: 'Silverstripe server requirements'
+    ACTION_SUPPORTED_VERSIONS: 'Supported PHP versions'
+  Dpws\SiteHealth\Check\ComposerPackagesCheck:
+    TITLE: 'Composer packages'
+    BADGE: Security
+    LABEL_GOOD: 'Your Composer packages are up to date'
+    LABEL_UPDATES: 'Some Composer packages can be updated'
+    LABEL_UNKNOWN: 'The Composer packages could not be checked'
+    LABEL_NO_REQUIREMENTS: 'The Composer packages of this project could not be determined'
+    DESCRIPTION: 'Packages run inside your site with full access to it, so a package with a known flaw puts the whole site at risk. Only the packages this project requires directly are checked, and only newer releases within the installed major version count as updates.'
+    DESCRIPTION_NO_REQUIREMENTS: 'The composer.json of the project could not be read, so its requirements are unknown.'
+    DETAIL_UPDATE: '{package} {installed} can be updated to {latest}'
+    DETAIL_NEW_MAJOR: '{package} {installed} is up to date, but a newer major version is available: {latest}'
+    DETAIL_CURRENT: 'Up to date: {count}'
+    DETAIL_NOT_COMPARED: 'Not compared (development versions): {packages}'
+    DETAIL_UNAVAILABLE: 'Could not be looked up on Packagist (private package or no connection): {packages}'
+    ACTION_UPDATING: 'Updating packages with Composer'
+  Dpws\SiteHealth\Check\MemoryLimitCheck:
+    TITLE: 'PHP memory limit'
+    BADGE: Environment
+    LABEL_GOOD: 'The PHP memory limit is {limit}'
+    LABEL_TOO_LOW: 'The PHP memory limit ({limit}) is below the required {minimum}'
+    LABEL_UNKNOWN: 'The PHP memory limit "{limit}" could not be interpreted'
+    DESCRIPTION: 'Silverstripe requires a PHP memory_limit of at least {minimum}. Set it in the php.ini or PHP-FPM pool of the PHP that serves the website.'
+  Dpws\SiteHealth\Check\DatabaseVersionCheck:
+    TITLE: 'Database server version'
+    BADGE: Environment
+    LABEL_GOOD: 'Your database server ({product} {version}) is supported'
+    LABEL_BELOW_MINIMUM: '{product} {version} is older than the minimum Silverstripe supports ({minimum})'
+    LABEL_EOL: '{product} {cycle} no longer receives security fixes'
+    LABEL_EOL_SOON: '{product} {cycle} reaches end of life on {date}'
+    LABEL_UNKNOWN: 'The database server version could not be determined'
+    DESCRIPTION: 'The database stores all content of the site. Silverstripe requires MySQL 8.0 or newer (or a supported MariaDB). Upgrade versions that no longer receive security fixes: back up first and test the upgrade on a copy of the site.'
+    DETAIL_INSTALLED: 'Database server: {product} {version}'
+    DETAIL_REQUIREMENT: 'Required by Silverstripe: {product} {minimum} or newer'
+    DETAIL_EOL: 'End of life of {product} {cycle}: {date}'
+    DETAIL_SUPPORT_UNKNOWN: 'The support status of this database version could not be checked (endoflife.date was not reachable).'
+  Dpws\SiteHealth\Check\PublicFilesCheck:
+    TITLE: 'Files in the web root'
+    BADGE: Security
+    LABEL_GOOD: 'No unexpected files were found in the web root'
+    LABEL_CRITICAL: 'Sensitive files were found in the web root'
+    LABEL_RECOMMENDED: 'Unexpected files were found in the web root'
+    LABEL_UNREADABLE: 'The web root could not be read'
+    DESCRIPTION: 'Everything in the public folder can be requested by anyone unless the web server blocks it. Diagnostic scripts such as phpinfo.php, configuration, database dumps, logs, backup copies of source files and version control folders must never be there, and PHP files other than index.php rarely belong there. Remove the files listed or move them outside the public folder. This check lists what exists; it does not test whether the web server serves it.'
+    DETAIL_CRITICAL: 'Sensitive: {path}'
+    DETAIL_RECOMMENDED: 'Unexpected: {path}'
+    DETAIL_MORE: 'And {count} more'
+    DETAIL_TRUNCATED: 'The scan was cut short because the web root holds too many entries.'
+  Dpws\SiteHealth\Check\ResourcesDirectoryCheck:
+    TITLE: 'Resources folder'
+    BADGE: Security
+    LABEL_GOOD: 'Module resources are served from the {dir} folder'
+    LABEL_MISSING: 'The resources folder {dir} does not exist in the web root'
+    LABEL_STALE: 'An old resources folder is still in the web root: {dirs}'
+    LABEL_CUSTOM: 'The resources folder is named {dir} instead of {recommended}'
+    DESCRIPTION: 'Silverstripe exposes the CSS, JavaScript and images of modules in one folder of the web root, set with extra.resources-dir in composer.json (default _resources). Keep exactly one such folder: a leftover one holds outdated copies of module files that stay publicly reachable, and a name like "resources" can clash with a page or route of the same name. If the folder is missing, modules cannot load their CSS and JavaScript; run composer vendor-expose.'
+    DETAIL_CONFIGURED: 'Configured folder: {dir}'
+    DETAIL_MISSING: 'public/{dir} was not found'
+    DETAIL_STALE: 'public/{dir} is not the configured folder; remove it if you did not create it yourself'
+    DETAIL_CUSTOM: 'extra.resources-dir is set to {dir}; the default is {recommended}'
+    ACTION_DOCUMENTATION: 'Silverstripe documentation: exposing module resources'
+  Dpws\SiteHealth\Check\WebRootCheck:
+    TITLE: 'Web server document root'
+    BADGE: Security
+    LABEL_GOOD: 'The web server document root is the public folder'
+    LABEL_EXPOSES_PROJECT: 'The web server document root contains the whole project'
+    LABEL_DIFFERENT: 'The web server document root is not the public folder'
+    LABEL_UNKNOWN: 'The web server document root could not be determined'
+    DESCRIPTION: 'The Silverstripe server requirements say the web server must serve the public folder of the project. If it serves the project folder or a parent of it, files such as .env and composer.json and everything in vendor can be requested over HTTP.'
+    DETAIL_DOCUMENT_ROOT: 'Document root: {path}'
+    DETAIL_PUBLIC: 'Public folder: {path}'
+  Dpws\SiteHealth\Check\FileUploadsCheck:
+    TITLE: 'File uploads'
+    BADGE: Environment
+    LABEL_GOOD: 'Files can be uploaded'
+    LABEL_DISABLED: 'File uploads are disabled in PHP'
+    LABEL_TMP_NOT_WRITABLE: 'PHP cannot store uploaded files temporarily'
+    LABEL_POST_TOO_SMALL: 'post_max_size is smaller than upload_max_filesize'
+    DESCRIPTION: 'PHP can switch uploads off completely with the file_uploads setting in php.ini. Uploads also need a writable temporary folder, and post_max_size has to be at least as large as upload_max_filesize, or larger uploads fail.'
+    DETAIL_UPLOAD_MAX: 'upload_max_filesize: {value}'
+    DETAIL_POST_MAX: 'post_max_size: {value}'
+    DETAIL_TMP_NOT_WRITABLE: 'Temporary upload folder {path} is not writable'
+  Dpws\SiteHealth\Check\SecurityAdvisoriesCheck:
+    TITLE: 'Known vulnerabilities'
+    BADGE: Security
+    LABEL_GOOD: 'No known vulnerabilities were found in the installed packages'
+    LABEL_FOUND: 'Known vulnerabilities were found in the installed packages ({count})'
+    LABEL_UNKNOWN: 'The installed packages could not be checked for known vulnerabilities'
+    DESCRIPTION: 'Compared with the security advisory database that Composer audit uses. A vulnerable package can be exploited whether the project requires it directly or only through another package. Update the listed packages with composer update; if no fixed version exists yet, read the advisory and decide whether it applies to how the site uses the package.'
+    DETAIL_FOUND: '{package} {version}: {title}'
+    DETAIL_FOUND_CVE: '{package} {version}: {title} ({cve})'
+    DETAIL_MORE: 'And {count} more'
+    DETAIL_CHECKED: 'Packages checked: {count}'
+    DETAIL_NOT_CHECKED: 'Not checked (development versions): {packages}'
+    DETAIL_UNAVAILABLE: 'Could not be looked up: {count} (no connection to packagist.org)'
+  Dpws\SiteHealth\Check\DevPackagesCheck:
+    TITLE: 'Development packages'
+    BADGE: Security
+    LABEL_NONE: 'No development packages are installed'
+    LABEL_LIVE: 'Development packages are installed on a live site ({count})'
+    LABEL_NON_LIVE: 'Development packages are installed ({count}), as expected outside a live site'
+    DESCRIPTION: 'Packages from require-dev, such as test runners, debug bars and code style tools, are not needed to run the site. On a live site they only add code that can leak information or be abused, and some have had serious vulnerabilities when reachable over HTTP. Deploy with composer install --no-dev.'
+    DETAIL_PACKAGE: '{package}'
+    DETAIL_MORE: 'And {count} more'
+  Dpws\SiteHealth\Check\HttpsCheck:
+    TITLE: HTTPS
+    BADGE: Security
+    LABEL_GOOD: 'Your site is served over HTTPS'
+    LABEL_MIXED: 'The site is served over HTTPS, but its base URL is plain http'
+    LABEL_PROXY: 'HTTPS ends at a proxy that Silverstripe does not trust'
+    LABEL_NOT_HTTPS: 'Your site is not served over HTTPS'
+    LABEL_NOT_REQUIRED: 'The site is served over plain HTTP, which is fine for development'
+    DESCRIPTION: 'HTTPS stops logins, session cookies and form submissions from being read or changed on the way. Silverstripe only knows that a request is secure when the web server or a trusted proxy says so.'
+    DETAIL_BASE_URL_HTTP: 'The base URL (SS_BASE_URL, or what Silverstripe detects) starts with http://, so links and redirects can point to the insecure address. Set it to https://.'
+    DETAIL_PROXY: 'The proxy reports an HTTPS connection, but Silverstripe treats the request as plain HTTP. Set SS_TRUSTED_PROXY_IPS (and, if needed, SS_TRUSTED_PROXY_PROTOCOL_HEADER) in the .env file.'
+  Dpws\SiteHealth\Check\DiskSpaceCheck:
+    TITLE: 'Free disk space'
+    BADGE: Environment
+    LABEL_GOOD: 'There is enough free disk space'
+    LABEL_LOW: 'Free disk space is getting low ({free} left)'
+    LABEL_CRITICAL: 'Free disk space is nearly exhausted ({free} left)'
+    LABEL_UNKNOWN: 'Free disk space could not be determined'
+    DESCRIPTION: 'When a disk fills up, uploads fail, sessions and caches cannot be written, logs stop and a database on the same disk can be damaged. Free up space or enlarge the disk before it runs out.'
+    DETAIL_FREE: '{paths}: {free} free of {total} ({percent}%)'
+    DETAIL_UNKNOWN: '{paths}: free space could not be read'
+    FOLDER_PROJECT: Project
+    FOLDER_ASSETS: Assets
+    FOLDER_TEMP: Temp
+  Dpws\SiteHealth\Check\EmailTransportCheck:
+    TITLE: 'Email sending'
+    BADGE: Environment
+    LABEL_SMTP_OK: 'The mail server accepted a connection ({transport})'
+    LABEL_SMTP_FAILED: 'The mail server could not be reached ({transport})'
+    LABEL_SENDMAIL_OK: 'Email is sent with the local sendmail program'
+    LABEL_SENDMAIL_MISSING: 'The sendmail program was not found'
+    LABEL_DISABLED: 'Email sending is switched off, so no email is delivered'
+    LABEL_DISABLED_DEV: 'Email sending is switched off (fine for development)'
+    LABEL_CONFIGURED: 'Email is sent through {transport}'
+    LABEL_INVALID: 'MAILER_DSN is not valid'
+    LABEL_DEFAULT: 'MAILER_DSN is not set, email uses the default local sendmail'
+    DESCRIPTION: 'Silverstripe sends password resets, form notifications and other email through the transport named in MAILER_DSN (default sendmail://default). For an SMTP server this check connects and logs in without sending any email, and remembers the result for a few minutes. It cannot confirm that a message arrives, so also send yourself one, for example with the password reset form.'
+    DETAIL_TRANSPORT: 'Transport: {transport}'
+    DETAIL_DEFAULT_DSN: 'MAILER_DSN is not set; the default sendmail://default is used.'
+    DETAIL_ERROR: 'Error: {message}'
+    DETAIL_NOT_TESTABLE: 'The connection cannot be tested for this transport type.'
+    DETAIL_SENDMAIL_NOTE: 'Delivery with local sendmail depends on how the server is set up to send email.'
+    DETAIL_INVALID: 'MAILER_DSN could not be turned into a mail transport. Check that it has the form scheme://user:password@host:port.'
+  Dpws\SiteHealth\Check\EmailAddressesCheck:
+    TITLE: 'Email addresses'
+    BADGE: Environment
+    LABEL_GOOD: 'The default sender address is set'
+    LABEL_NO_ADMIN: 'No default sender address is configured'
+    LABEL_INVALID_ADMIN: 'The default sender address is not a valid email address'
+    LABEL_REDIRECTED: 'All outgoing email is redirected to another address'
+    DESCRIPTION: 'Password resets and many notifications are sent from the address set as admin_email in the Email configuration. Without a valid one they fail or are rejected by mail servers. SS_SEND_ALL_EMAILS_TO sends every email to another address instead of its recipients; it is meant for development only.'
+    DETAIL_ADMIN: 'Default sender (admin_email): {address}'
+    DETAIL_NO_ADMIN: 'Set admin_email under SilverStripe\Control\Email\Email in your YAML configuration.'
+    DETAIL_REDIRECTED: 'SS_SEND_ALL_EMAILS_TO (or send_all_emails_to) redirects every email to {count} address(es). Remove it on a live site.'
+    DETAIL_REDIRECTED_DEV: 'All outgoing email is redirected to {count} address(es), as intended for development.'
+  Dpws\SiteHealth\Check\AllowedHostsCheck:
+    TITLE: 'Allowed hosts'
+    BADGE: Security
+    LABEL_GOOD: 'Allowed hosts are configured'
+    LABEL_NOT_SET: 'SS_ALLOWED_HOSTS is not set'
+    LABEL_WILDCARD: 'Every host name is accepted (SS_ALLOWED_HOSTS is *)'
+    LABEL_UNMATCHABLE: 'Some allowed hosts can never match'
+    LABEL_NEVER_MATCH: 'No allowed host can ever match, so every request is rejected'
+    LABEL_BASE_URL_MISSING: 'The host of the base URL is not in the allowed hosts'
+    DESCRIPTION: 'Silverstripe builds links, for example in password reset emails, from the Host header of the request. If any host name is accepted, an attacker can send a request with their own host name and make those links point to their own site (host header injection). While no list is set, Silverstripe also writes a warning to the error log on every request. SS_ALLOWED_HOSTS takes a comma separated list. The comparison is exact, so list every name the site answers to, with the port when it is not 80 or 443. A single * accepts everything on purpose.'
+    DETAIL_NOT_SET: 'Set SS_ALLOWED_HOSTS in the .env file, for example SS_ALLOWED_HOSTS="example.com,www.example.com".'
+    DETAIL_WILDCARD: 'All host names are accepted, so nothing stops host header injection. Before going live, replace * with the host names the site answers to, for example SS_ALLOWED_HOSTS="example.com,www.example.com".'
+    DETAIL_HOSTS: 'Allowed hosts: {hosts}'
+    DETAIL_UNMATCHABLE: '{host}: can never match a Host header (no wildcards, schemes, paths or capital letters; the comparison is exact)'
+    DETAIL_BASE_URL: 'The base URL uses {host}, which is not in the list'
+  Dpws\SiteHealth\Check\ErrorLogCheck:
+    TITLE: 'Error log'
+    BADGE: Environment
+    LABEL_GOOD: 'Warnings and errors are written to a log'
+    LABEL_NONE: 'No log destination is configured'
+    LABEL_NONE_DEV: 'No log file is configured (errors are shown on screen in development)'
+    LABEL_CUSTOM: 'A custom logger is used'
+    LABEL_PUBLIC: 'The log file is inside the web root'
+    LABEL_NOT_WRITABLE: 'The log file cannot be written'
+    LABEL_LARGE: 'The log file is very large'
+    DESCRIPTION: 'Silverstripe writes warnings and errors to its logger, but the default logger has no destination. Until SS_ERROR_LOG (or a log handler in your configuration) is set they are recorded nowhere, and on a live site visitors only see a friendly error page. Keep the log outside the public folder, make sure it is writable, and rotate it before it grows without limit.'
+    DETAIL_NONE_HOW: 'Set SS_ERROR_LOG in the .env file (a path relative to the project folder, for example ../logs/silverstripe.log) or attach a Monolog handler to Psr\Log\LoggerInterface.'
+    DETAIL_CUSTOM: 'The logger is not Monolog, so its handlers cannot be inspected.'
+    DETAIL_FILE: 'Log file: {path} ({size})'
+    DETAIL_HANDLER: 'Handler: {handler}'
+    DETAIL_PUBLIC: 'Anyone can download {path}, and logs hold stack traces, file paths and often personal data. Move it outside the public folder.'
+    DETAIL_NOT_WRITABLE: '{path} (or its folder) is not writable.'
+    DETAIL_LARGE: 'Rotate or archive it, for example with logrotate.'
+  Dpws\SiteHealth\Check\WritableDirectoriesCheck:
+    TITLE: 'Writable directories'
+    BADGE: Environment
+    LABEL_GOOD: 'Silverstripe can write to its assets and temp folders'
+    LABEL_FAILED: 'Silverstripe cannot write to some folders'
+    DESCRIPTION: 'The web server user needs write access to the assets folder (uploads) and the temp folder (manifest and template caches). Fix the ownership or permissions of any folder listed as not writable.'
+    DETAIL_WRITABLE: '{name}: {path} is writable'
+    DETAIL_NOT_WRITABLE: '{name}: {path} is not writable or does not exist'
+    NAME_ASSETS: Assets
+    NAME_TEMP: Temp
+  Dpws\SiteHealth\Check\EnvironmentTypeCheck:
+    TITLE: 'Environment type'
+    BADGE: Security
+    LABEL_LIVE: 'The site runs in live mode'
+    DESCRIPTION_LIVE: 'In live mode error details are hidden from visitors and developer tools under dev/ are restricted to administrators.'
+    LABEL_NOT_LIVE: 'The site runs in {type} mode'
+    DESCRIPTION_NOT_LIVE: 'SS_ENVIRONMENT_TYPE is set to "{type}". In dev mode errors are shown to visitors and the developer tools under dev/ are available without logging in. Production sites should use "live". Ignore this on staging or local machines.'
+  Dpws\SiteHealth\Check\DefaultAdminCheck:
+    TITLE: 'Default admin account'
+    BADGE: Security
+    LABEL_NONE: 'No default admin account is configured'
+    LABEL_LIVE: 'A default admin account is configured on a live site'
+    LABEL_NON_LIVE: 'A default admin account is configured (not a live site)'
+    DESCRIPTION: 'SS_DEFAULT_ADMIN_USERNAME and SS_DEFAULT_ADMIN_PASSWORD create an administrator that bypasses normal member management. They are meant for development. On a live site, create named admin accounts and remove these variables from the .env file.'
+  Dpws\SiteHealth\Check\PhpExtensionsCheck:
+    TITLE: 'PHP extensions'
+    BADGE: Environment
+    LABEL_REQUIRED_MISSING: 'Required PHP extensions are missing'
+    LABEL_RECOMMENDED_MISSING: 'Some recommended PHP extensions are missing'
+    LABEL_GOOD: 'All required and recommended PHP extensions are available'
+    DESCRIPTION_MISSING: 'Not loaded in the PHP serving this request: {extensions}. The web server and the command line often use different PHP installations, so check the one that runs the site.'
+    DESCRIPTION_GOOD: 'Checked against the PHP running this request ({sapi}).'

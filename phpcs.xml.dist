@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Silverstripe Site Health">
+    <description>CodeSniffer ruleset for Silverstripe coding conventions.</description>
+
+    <file>src</file>
+    <file>tests</file>
+
+    <!-- base rules are PSR-12 -->
+    <rule ref="PSR12">
+        <!-- Methods a template calls (<% loop $Groups %>) use the Silverstripe convention of a capital first letter -->
+        <exclude name="PSR1.Methods.CamelCapsMethodName.NotCamelCaps">
+            <exclude-pattern>src/Admin/*</exclude-pattern>
+        </exclude>
+    </rule>
+</ruleset>
