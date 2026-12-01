@@ -7,9 +7,8 @@ use Dpws\SiteHealth\Info\InfoField;
 use Throwable;
 
 /**
- * The Composer packages that make up the site, the equivalent of the plugin lists of WordPress Site Health. Every
- * package is listed once, in the first group that fits: development only, required directly by the project,
- * Silverstripe modules and themes, everything else.
+ * The Composer packages that make up the site, with their versions. Every package is listed once, in the first group
+ * that fits: development only, required directly by the project, Silverstripe modules and themes, everything else.
  */
 class PackagesProvider extends AbstractProvider
 {

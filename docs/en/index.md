@@ -43,7 +43,7 @@ its text with `textContent`, never `innerHTML`.
 | `Dpws\SiteHealth\Info\InfoSection` / `InfoField` | Immutable section and field. A field can be `private` (shown, never exported) and carry a separate `debug` value for the export |
 | `Dpws\SiteHealth\Info\InfoRegistry` | Reads `providers` and `disabled_providers`, rejects classes that are not an `InfoProvider` |
 | `Dpws\SiteHealth\Info\InfoCollector` | Catches exceptions from a provider: it becomes an "error" section and the message only goes to the log |
-| `Dpws\SiteHealth\Info\InfoFormatter` | The text report (WordPress style, in a code fence) and the JSON export, both without private fields |
+| `Dpws\SiteHealth\Info\InfoFormatter` | The text report (plain text in a code fence) and the JSON export, both without private fields |
 | `Dpws\SiteHealth\Info\Provider\AbstractProvider` | Helpers for the built-in providers: translated labels from `FIELD_<KEY>` and `SECTION_<KEY>` |
 | `Dpws\SiteHealth\Version\ReleaseData` | Where release, advisory and end-of-life information comes from |
 | `Dpws\SiteHealth\Version\RemoteReleaseData` | Default `ReleaseData`: Packagist, the Packagist advisory API and endoflife.date |
@@ -51,7 +51,7 @@ its text with `textContent`, never `innerHTML`.
 
 ## Score
 
-A critical issue weighs 1.5 and a recommendation counts for half a failure, as in WordPress Site Health:
+A critical issue weighs 1.5 and a recommendation counts for half a failure:
 
 ```
 total  = good + recommended + 1.5 × critical
@@ -128,6 +128,8 @@ vendor/bin/phpcs            # PSR-12
 - `RemoteReleaseData` is tested with Guzzle's `MockHandler`; the email check also runs once against a throwaway SMTP
   responder on `127.0.0.1`.
 - Never call `DB::get_conn()` from a test: it connects lazily.
+- `WebRootCheck` asks its own site over HTTP. Tests inject a Guzzle client with a `MockHandler` and replace `getOrigin()`
+  (null on the command line, so a test that does not replace it asks nobody); none of them touches the network.
 - `ContentProvider` counts through protected methods (`countPages()`, `countMembers()`, ...) that the tests replace, so
   no test reads the database either.
 

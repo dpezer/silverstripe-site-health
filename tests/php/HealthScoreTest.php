@@ -34,7 +34,7 @@ class HealthScoreTest extends HealthTestCase
 
     public static function provideScores(): array
     {
-        // Same weights as WordPress: critical 1.5, recommended counts for half a failure
+        // Weights: critical 1.5, recommended counts for half a failure
         return [
             'everything passes' => [10, 0, 0, 100, true],
             'nothing to judge' => [0, 0, 0, 100, true],

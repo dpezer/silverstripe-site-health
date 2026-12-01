@@ -1,8 +1,7 @@
 # Silverstripe Site Health
 
-A **Site Health** screen for the Silverstripe CMS 6 admin, in the spirit of WordPress Site Health. It runs a set of
-checks against the site and its server, scores the result, groups the findings by category and explains each one with
-what to change.
+A **Site Health** screen for the Silverstripe CMS 6 admin. It runs a set of checks against the site and its server,
+scores the result, groups the findings by category and explains each one with what to change.
 
 - **21 checks** for Silverstripe and Composer packages (versions and known vulnerabilities), PHP, the database, email,
   disk and folders, and what the web root exposes.
@@ -10,7 +9,15 @@ what to change.
 - **Extensible**: any module can register its own checks.
 - **No cron job, no database tables**: the checks run when the screen is opened.
 
-Inspired by WordPress Site Health. No WordPress code is used.
+## Screenshots
+
+The **Status** tab: the score, a score per category and what to fix first.
+
+![The Status tab of Site Health: overall score, categories and critical issues](https://raw.githubusercontent.com/dpezer/silverstripe-site-health/main/docs/en/images/site-health-status.png)
+
+The **Info** tab: facts about the site and its server, a check of the server clock against your browser, and an export for support.
+
+![The Info tab of Site Health: Silverstripe versions, the server clock and the date and time of the server](https://raw.githubusercontent.com/dpezer/silverstripe-site-health/main/docs/en/images/site-health-info.png)
 
 ## Requirements
 
@@ -44,7 +51,7 @@ permission (under *CMS Access*), or *Access to all CMS sections*, or the adminis
 | Security | Known vulnerabilities | Installed Composer packages against the security advisory database `composer audit` uses |
 | Security | Development packages | `require-dev` packages installed on a live site |
 | Security | HTTPS | Whether the site is served over HTTPS, including proxies Silverstripe does not trust |
-| Security | Web server document root | Whether it is `public/`, not the project folder |
+| Security | Web server document root | Whether it is `public/`, not the project folder. If it is the project folder, the check asks the site for `.env`, `composer.json` and similar files with a HEAD request (nothing is downloaded): critical when one can be downloaded, only a recommendation when rewrite rules such as an `.htaccess` file refuse them |
 | Security | Allowed hosts | `SS_ALLOWED_HOSTS` set, and entries that can never match |
 | Security | Files in the web root | `phpinfo.php`, `.env`, database dumps, logs, backup copies, `.git`, other PHP files ... |
 | Security | Resources folder | `_resources` (`extra.resources-dir`) present, no stale second folder |
@@ -67,7 +74,7 @@ Each result is *good*, *recommended* or *critical*. Many checks are stricter on 
 
 ### Score
 
-The score follows the WordPress formula: a critical issue weighs 1.5 and a recommendation counts for half a failure.
+The score follows this formula: a critical issue weighs 1.5 and a recommendation counts for half a failure.
 The site is **Good** at 80 or more with no critical issue, otherwise **Needs attention**.
 
 ## The Info tab
@@ -139,8 +146,8 @@ Dpws\SiteHealth\Check\DiskSpaceCheck:
 
 Other options include `PublicFilesCheck` (`critical_patterns`, `recommended_patterns`, `allowed_php_files`,
 `ignored_paths`, `scan_depth`), `PhpVersionCheck` (`supported_php`, `eol_warning_days`), `PhpExtensionsCheck`
-(`required_extensions`, `recommended_extensions`), `EmailTransportCheck` (`probe_timeout`, `probe_lifetime`) and
-`HealthReport` (`category_order`). Each class documents its options next to the `private static` property.
+(`required_extensions`, `recommended_extensions`), `EmailTransportCheck` (`probe_timeout`, `probe_lifetime`), `WebRootCheck` (`probe`, `probe_files`, `probe_timeout`,
+`probe_lifetime`, `probe_failure_lifetime`) and `HealthReport` (`category_order`). Each class documents its options next to the `private static` property.
 
 ### Hiding it from the CMS menu
 
@@ -214,8 +221,9 @@ entry `Dpws\SiteHealth\Check\Category.<key>` in your module's lang file.
 | `packagist.org/api/security-advisories/` | package names | known vulnerabilities |
 | `endoflife.date/api/<product>.json` | product name (`php`, `mysql`, ...) | end of life dates |
 | The mail server in `MAILER_DSN` | an SMTP login, no message | email check |
+| The site's own address, only when the document root is the project folder | `HEAD /.env`, `/composer.json` ... for files that exist | whether they can be downloaded |
 
-Nothing about the site, its URL or its users is sent, and the `User-Agent` is generic. Responses are cached for 12
+Nothing about the site, its URL or its users is sent to those servers, and the `User-Agent` is generic. The request for the project files goes to the site itself, never transfers a file (HEAD) and does not verify its certificate, because only the status of the site's own address is read; the result is kept for 10 minutes. `probe: false` switches it off. Responses are cached for 12
 hours (a failed request for 5 minutes, the SMTP test for 10 minutes), in the cache namespace `sitehealth`. To work
 offline or through a mirror, replace the source of release data:
 

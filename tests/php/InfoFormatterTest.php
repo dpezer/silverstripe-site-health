@@ -62,7 +62,7 @@ class InfoFormatterTest extends TestCase
         );
     }
 
-    public function testValuesAreWrittenTheWayWordPressWritesThem(): void
+    public function testValuesAreWrittenInAFixedPlainTextFormat(): void
     {
         $text = InfoFormatter::toText($this->sections());
 

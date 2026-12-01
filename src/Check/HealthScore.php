@@ -3,8 +3,8 @@
 namespace Dpws\SiteHealth\Check;
 
 /**
- * Score of a set of results, calculated the way WordPress Site Health does it: a critical issue weighs 1.5 and a
- * recommendation counts for half a failure, so one critical issue costs more than several recommendations.
+ * Score of a set of results: a critical issue weighs 1.5 and a recommendation counts for half a failure, so one
+ * critical issue costs more than several recommendations.
  */
 final readonly class HealthScore
 {

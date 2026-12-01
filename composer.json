@@ -1,6 +1,6 @@
 {
     "name": "dpezer/silverstripe-site-health",
-    "description": "Site Health screen for Silverstripe CMS 6: status checks with recommendations, inspired by WordPress Site Health",
+    "description": "Site Health screen for Silverstripe CMS 6: status checks with a health score and recommendations",
     "type": "silverstripe-vendormodule",
     "license": "BSD-3-Clause",
     "keywords": [

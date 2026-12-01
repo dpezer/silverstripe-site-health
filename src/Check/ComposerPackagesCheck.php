@@ -10,8 +10,8 @@ use SilverStripe\Core\Injector\Injector;
 use Throwable;
 
 /**
- * Compares the packages the project requires directly (the "require" section of its composer.json, the
- * equivalent of WordPress "plugins") with the latest stable releases on Packagist.
+ * Compares the packages the project requires directly (the "require" section of its composer.json) with the
+ * latest stable releases on Packagist.
  *
  * Only a newer release within the installed major version counts as an update, because that is what
  * `composer update` can install. A newer major version is listed for information.
