@@ -14,10 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # PHP 8.5 is only supported by Silverstripe 6.2 and newer (see the server requirements in the docs)
+        # PHP 8.5 needs Silverstripe 6.2 or newer (see the server requirements in the docs). Silverstripe 6.1 is not
+        # tested: every 6.1 release has known vulnerabilities, so a current Composer refuses to install it.
         include:
-          - { php: '8.3', silverstripe: '6.1' }
-          - { php: '8.4', silverstripe: '6.1' }
           - { php: '8.3', silverstripe: '6.2' }
           - { php: '8.4', silverstripe: '6.2' }
           - { php: '8.5', silverstripe: '6.2' }

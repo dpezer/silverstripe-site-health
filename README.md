@@ -15,7 +15,9 @@ Inspired by WordPress Site Health. No WordPress code is used.
 ## Requirements
 
 - PHP 8.3 or newer
-- Silverstripe CMS 6 (`silverstripe/framework` ^6.1, `silverstripe/admin` ^3). Tested with 6.1, 6.2 and 6.3.
+- Silverstripe CMS 6.2 or newer (`silverstripe/framework` ^6.2, `silverstripe/admin` ^3). Tested with 6.2 and 6.3.
+  Silverstripe 6.1 is not supported: its newest release still has known security vulnerabilities that are fixed in
+  6.2, so update the site first.
 - Optional: outbound HTTPS access to `repo.packagist.org`, `packagist.org` and `endoflife.date`. Without it the checks
   that need release information report that they could not be checked.
 

@@ -22,5 +22,7 @@ and date.
 - `ReleaseData` interface, with a default implementation that asks Packagist and endoflife.date and caches the answers
   (12 hours, 5 minutes after a failure). Replaceable through Injector.
 - Scoring with the WordPress Site Health formula.
+- Requires Silverstripe CMS 6.2 or newer and PHP 8.3 or newer. Silverstripe 6.1 is not supported because every
+  release of it has known security vulnerabilities.
 
 [Unreleased]: https://github.com/dpezer/silverstripe-site-health/commits/main
