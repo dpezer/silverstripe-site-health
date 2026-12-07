@@ -7,8 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-No version has been tagged yet: install `dev-main`. When a release is tagged, rename this heading to the version
-and date.
+## [1.0.0] - 2026-12-07
+
+First release.
 
 ### Added
 
@@ -40,4 +41,5 @@ and date.
 - Requires Silverstripe CMS 6.2 or newer and PHP 8.3 or newer. Silverstripe 6.1 is not supported because every
   release of it has known security vulnerabilities.
 
-[Unreleased]: https://github.com/dpezer/silverstripe-site-health/commits/main
+[Unreleased]: https://github.com/dpezer/silverstripe-site-health/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/dpezer/silverstripe-site-health/releases/tag/1.0.0

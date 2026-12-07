@@ -31,12 +31,10 @@ The **Info** tab: facts about the site and its server, a check of the server clo
 ## Installation
 
 ```bash
-composer require dpezer/silverstripe-site-health:dev-main
+composer require dpezer/silverstripe-site-health
 ```
 
-No version has been tagged yet, so the module is installed from the `main` branch. Name `dev-main` explicitly: a plain
-`composer require` only finds a development version when the project's `minimum-stability` allows it. To install it
-for development only, use `composer require --dev`.
+To install it for development only, use `composer require --dev`.
 
 Then flush once (`?flush=1`, or `sake flush`). The module has no database tables, so `dev/build` is not needed, and the
 stylesheet is exposed by the Silverstripe vendor plugin.
@@ -258,7 +256,6 @@ ORM of your own site.
 - A passing email check shows that the server accepts the connection, not that a message arrives. Send yourself one,
   for example with the password reset form.
 - Translations: English only.
-- No release has been tagged yet and the API (`HealthCheck`, `CheckResult`) may still change.
 
 ## Documentation
 
